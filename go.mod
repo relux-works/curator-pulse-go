@@ -1,4 +1,4 @@
-module github.com/relux-works/haligward-pulse
+module github.com/relux-works/curator-pulse-go
 
 go 1.25.12
 

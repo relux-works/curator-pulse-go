@@ -25,7 +25,7 @@ func admits(raw []byte, cli bool, recorder *boundaryRecorder) bool {
 	}
 	allow := map[string]bool{"errors": true, "io": true, "io/fs": true, "os": true, "path/filepath": true}
 	if cli {
-		for _, p := range []string{"encoding/json", "flag", "fmt", "github.com/relux-works/haligward-pulse/internal/cardpublish", "github.com/relux-works/haligward-pulse/internal/cardv4"} {
+		for _, p := range []string{"encoding/json", "flag", "fmt", "github.com/relux-works/curator-pulse-go/internal/cardpublish", "github.com/relux-works/curator-pulse-go/internal/cardv4"} {
 			allow[p] = true
 		}
 	}

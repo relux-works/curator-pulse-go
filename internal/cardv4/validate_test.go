@@ -89,7 +89,7 @@ func TestV3Sources(t *testing.T) {
 }
 
 func lookupV3IntegrationInput() string {
-	for _, key := range []string{"HALIGWARD_PULSE_V3_INTEGRATION_INPUT", "ARCHON_PULSE_V3_INTEGRATION_INPUT", "SWARMA_PULSE_V3_INTEGRATION_INPUT", "CARD_V3_INTEGRATION_INPUT"} {
+	for _, key := range []string{"CURATOR_PULSE_V3_INTEGRATION_INPUT", "HALIGWARD_PULSE_V3_INTEGRATION_INPUT", "ARCHON_PULSE_V3_INTEGRATION_INPUT", "SWARMA_PULSE_V3_INTEGRATION_INPUT", "CARD_V3_INTEGRATION_INPUT"} {
 		if path := os.Getenv(key); path != "" {
 			return path
 		}
@@ -98,7 +98,7 @@ func lookupV3IntegrationInput() string {
 }
 
 func TestV3IntegrationInputEnvFallback(t *testing.T) {
-	keys := []string{"HALIGWARD_PULSE_V3_INTEGRATION_INPUT", "ARCHON_PULSE_V3_INTEGRATION_INPUT", "SWARMA_PULSE_V3_INTEGRATION_INPUT", "CARD_V3_INTEGRATION_INPUT"}
+	keys := []string{"CURATOR_PULSE_V3_INTEGRATION_INPUT", "HALIGWARD_PULSE_V3_INTEGRATION_INPUT", "ARCHON_PULSE_V3_INTEGRATION_INPUT", "SWARMA_PULSE_V3_INTEGRATION_INPUT", "CARD_V3_INTEGRATION_INPUT"}
 	for selected, key := range keys {
 		for _, higher := range []string{"empty", "unset"} {
 			t.Run(key+"/"+higher, func(t *testing.T) {

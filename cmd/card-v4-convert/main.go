@@ -9,8 +9,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/relux-works/haligward-pulse/internal/cardpublish"
-	"github.com/relux-works/haligward-pulse/internal/cardv4"
+	"github.com/relux-works/curator-pulse-go/internal/cardpublish"
+	"github.com/relux-works/curator-pulse-go/internal/cardv4"
 )
 
 func main() { os.Exit(run(os.Args[1:], os.Stdout, os.Stderr)) }

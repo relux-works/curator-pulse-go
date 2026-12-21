@@ -4,10 +4,12 @@ import (
 	"bytes"
 	"encoding/json"
 	"os"
+	"path/filepath"
+	"strings"
 	"testing"
 )
 
-var callerAgentEnvKeys = []string{"HALIGWARD_PULSE_AGENT", "ARCHON_PULSE_AGENT", "SWARMA_PULSE_AGENT", "A2A_AGENT"}
+var callerAgentEnvKeys = []string{"CURATOR_PULSE_AGENT", "HALIGWARD_PULSE_AGENT", "ARCHON_PULSE_AGENT", "SWARMA_PULSE_AGENT", "A2A_AGENT"}
 
 func clearCallerAgentEnv(t *testing.T) {
 	t.Helper()
@@ -80,5 +82,55 @@ func TestCallerAgentEnvMissing(t *testing.T) {
 				t.Fatalf("exit %d; stdout %q; stderr %q", code, out.String(), diagnostics.String())
 			}
 		})
+	}
+}
+
+func TestDefaultHomeDir(t *testing.T) {
+	t.Run("curator-home-precedence", func(t *testing.T) {
+		t.Setenv("CURATOR_PULSE_HOME", "/synthetic/curator-pulse/")
+		t.Setenv("HALIGWARD_PULSE_HOME", "/synthetic/haligward-pulse")
+		if got := DefaultHomeDir(); got != filepath.Clean("/synthetic/curator-pulse") {
+			t.Fatalf("DefaultHomeDir = %q", got)
+		}
+	})
+	t.Run("haligward-home-fallback", func(t *testing.T) {
+		t.Setenv("CURATOR_PULSE_HOME", "")
+		t.Setenv("HALIGWARD_PULSE_HOME", "/synthetic/haligward-pulse")
+		if got := DefaultHomeDir(); got != filepath.Clean("/synthetic/haligward-pulse") {
+			t.Fatalf("DefaultHomeDir = %q", got)
+		}
+	})
+	t.Run("default-under-dot-curator-pulse", func(t *testing.T) {
+		t.Setenv("CURATOR_PULSE_HOME", "")
+		t.Setenv("HALIGWARD_PULSE_HOME", "")
+		home, err := os.UserHomeDir()
+		if err != nil || home == "" {
+			t.Skip("no user home dir")
+		}
+		want := filepath.Join(home, ".curator", "pulse")
+		if got := DefaultHomeDir(); got != want {
+			t.Fatalf("DefaultHomeDir = %q; want %q", got, want)
+		}
+	})
+}
+
+func TestHelpAndVersion(t *testing.T) {
+	for _, arg := range []string{"--help", "-h", "help"} {
+		var out, diag bytes.Buffer
+		if code := Run([]string{arg}, &out, &diag); code != 0 || diag.Len() != 0 || !strings.Contains(out.String(), "curator-pulse me --local-unsigned") || !strings.Contains(out.String(), "~/.curator/pulse") {
+			t.Fatalf("%s: code=%d out=%q diag=%q", arg, code, out.String(), diag.String())
+		}
+	}
+	for _, arg := range []string{"--version", "-v", "version"} {
+		var out, diag bytes.Buffer
+		if code := Run([]string{arg}, &out, &diag); code != 0 || diag.Len() != 0 || !strings.HasPrefix(out.String(), "curator-pulse ") || !strings.Contains(out.String(), "github.com/relux-works/curator-pulse-go") {
+			t.Fatalf("%s: code=%d out=%q diag=%q", arg, code, out.String(), diag.String())
+		}
+	}
+	for _, bad := range [][]string{{"--help", "extra"}, {"--version", "extra"}, {"me", "--help"}, {"me", "--version"}} {
+		var out, diag bytes.Buffer
+		if code := Run(bad, &out, &diag); code != 2 || out.Len() != 0 || diag.String() != "RULE usage: $\n" {
+			t.Fatalf("%v: code=%d out=%q diag=%q", bad, code, out.String(), diag.String())
+		}
 	}
 }

@@ -9,7 +9,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/relux-works/haligward-pulse/internal/cardv4"
+	"github.com/relux-works/curator-pulse-go/internal/cardv4"
 )
 
 type querySource struct {

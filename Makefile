@@ -1,6 +1,8 @@
 AXILOOM ?= axiloom
 GO ?= go
 GO_FLAGS ?= -p 2
+GOTOOLCHAIN ?= local
+PULSE_HOME ?= $(HOME)/.curator/pulse
 
 .PHONY: spec-sync spec-sync-dry-run vet test test-race build
 
@@ -35,7 +37,7 @@ build:
 	@set -eu; \
 	out="$${OUT_DIR:-$$(mktemp -d "$${TMPDIR:-/tmp}/pulse-bin.XXXXXX")}"; \
 	mkdir -p "$$out"; \
-	for bin in haligward-pulse pulse card-v4-validate card-v4-convert card-v4-check-change; do \
-		GOTOOLCHAIN=local $(GO) build -trimpath -mod=readonly $(GO_FLAGS) -o "$$out/$$bin" "./cmd/$$bin"; \
+	for bin in curator-pulse pulse card-v4-validate card-v4-convert card-v4-check-change; do \
+		GOTOOLCHAIN=$(GOTOOLCHAIN) $(GO) build -trimpath -mod=readonly $(GO_FLAGS) -o "$$out/$$bin" "./cmd/$$bin"; \
 	done; \
-	printf 'built binaries in %s\n' "$$out"
+	printf 'built binaries in %s (default home: %s)\n' "$$out" "$(PULSE_HOME)"

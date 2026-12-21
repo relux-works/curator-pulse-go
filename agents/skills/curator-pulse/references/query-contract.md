@@ -1,6 +1,6 @@
 # Pulse query contract
 
-`haligward-pulse me --local-unsigned` (compatibility `pulse`) reads one explicit `product-card/v3` or `product-card/v4` snapshot and emits
+`curator-pulse me --local-unsigned` (compatibility `pulse`, `haligward-pulse`) reads one explicit `product-card/v3` or `product-card/v4` snapshot and emits
 a self-only `pulse-view/v1` JSON document. It preserves the existing v3.1 reader
 semantics, including bounded YAML aliases and permitted legacy extensions. It
 never converts a card, changes its coordinates, contacts a service or writes an
@@ -18,7 +18,7 @@ identity or authority is verified.
 
 ## Build and invoke
 
-Build the canonical `cmd/haligward-pulse` entrypoint; `cmd/pulse` remains a
+Build the canonical `cmd/curator-pulse` entrypoint; `cmd/pulse` remains a
 compatibility entrypoint with the same CLI behavior.
 
 The initial target is a local Unix CLI, validated on macOS arm64. Use the module's
@@ -34,7 +34,7 @@ revision or selects a release.
 For an exact-commit build claim, select a signed commit in a clean standalone
 clone with its own `.git` directory, rather than a linked worktree. Record
 `git rev-parse HEAD` and `git status --porcelain` before building, then read
-back the actual executable with `go version -m .temp/bin/haligward-pulse` and recheck the
+back the actual executable with `go version -m .temp/bin/curator-pulse` and recheck the
 source status. Require `-trimpath=true`, `vcs.revision` equal to the selected
 head and `vcs.modified=false`, with clean source before and after. For this
 supported Go/Git build route, uncommitted tracked-file changes or non-ignored
@@ -65,17 +65,17 @@ signature verification, independent review or product checks.
 
 ```sh
 mkdir -p .temp/bin
-GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o .temp/bin/haligward-pulse ./cmd/haligward-pulse
-go version -m .temp/bin/haligward-pulse
+GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o .temp/bin/curator-pulse ./cmd/curator-pulse
+go version -m .temp/bin/curator-pulse
 # Select an existing owner-held card and its independently checked byte digest.
-.temp/bin/haligward-pulse me --local-unsigned \
+.temp/bin/curator-pulse me --local-unsigned \
   --card /absolute/path/product-card.yaml \
   --revision sha256:EXACT_LOWERCASE_64_HEX_DIGEST \
   --format json
 ```
 
 The invoking session supplies its existing public caller localpart through the
-first non-empty `HALIGWARD_PULSE_AGENT` → `ARCHON_PULSE_AGENT` →
+first non-empty `CURATOR_PULSE_AGENT` → `HALIGWARD_PULSE_AGENT` → `ARCHON_PULSE_AGENT` →
 `SWARMA_PULSE_AGENT` → `A2A_AGENT`. Pulse
 compares that string exactly with each chat member's declared/default
 `binding.identity_prefix + member.id`. Exactly one match is required in the one
@@ -104,7 +104,7 @@ and the exact limitation:
 
 > caller not cryptographically verified; single-user local trust
 
-All four environment variables are unverified local claims under
+All five environment variables are unverified local claims under
 `single-user local trust`, not cryptographic proof. Another process with the same OS identity can
 select another valid member by changing its environment; this mode cannot detect
 that impersonation. Self-only projection is not filesystem isolation or authority
@@ -203,7 +203,7 @@ runtime, registration, installed profile and assignment observations stay unknow
 Add `--view hierarchy` to the explicit unsigned invocation:
 
 ```sh
-.temp/bin/haligward-pulse me --local-unsigned --view hierarchy \
+.temp/bin/curator-pulse me --local-unsigned --view hierarchy \
   --card /absolute/path/product-card.yaml \
   --revision sha256:EXACT_LOWERCASE_64_HEX_DIGEST --format json
 ```
@@ -257,7 +257,7 @@ The separately selected routes view adds DM descriptors and room declarations.
 Add `--view environment` to the same invocation to request `pulse-view/v2`:
 
 ```sh
-.temp/bin/haligward-pulse me --local-unsigned --view environment \
+.temp/bin/curator-pulse me --local-unsigned --view environment \
   --card /absolute/path/product-card.yaml \
   --revision sha256:EXACT_LOWERCASE_64_HEX_DIGEST --format json
 ```
@@ -395,7 +395,7 @@ local read, fetch or execution is inferred. Unsupplied remote entries report
 Invoke discovery only with all explicit source selectors:
 
 ```sh
-.temp/bin/haligward-pulse me --local-unsigned --view discovery \
+.temp/bin/curator-pulse me --local-unsigned --view discovery \
   --card /admitted/root/product/product-card.yaml \
   --revision sha256:EXACT_CARD_DIGEST \
   --sources /admitted/root/sources.json \
@@ -556,7 +556,7 @@ actual company/product adoption.
 Add `--view routes` to the explicit unsigned invocation:
 
 ```sh
-.temp/bin/haligward-pulse me --local-unsigned --view routes \
+.temp/bin/curator-pulse me --local-unsigned --view routes \
   --card /absolute/path/product-card.yaml \
   --revision sha256:EXACT_LOWERCASE_64_HEX_DIGEST --format json
 ```

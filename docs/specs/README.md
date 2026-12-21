@@ -1,4 +1,4 @@
-# Haligward Pulse knowledge DAG
+# Curator Pulse knowledge DAG
 
 Axiloom project `proj_xd5glidyhdre7dpgbkmv47uoum` holds the source contracts
 and their epistemic dependencies. The pinned 2026-11-27 audit snapshot in

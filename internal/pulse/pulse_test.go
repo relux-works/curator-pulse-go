@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/relux-works/haligward-pulse/internal/cardv4"
+	"github.com/relux-works/curator-pulse-go/internal/cardv4"
 )
 
 var fixedTime = time.Date(2026, 10, 31, 8, 0, 0, 0, time.UTC)

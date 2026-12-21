@@ -2,7 +2,7 @@
 package main
 
 import (
-	"github.com/relux-works/haligward-pulse/internal/pulse"
+	"github.com/relux-works/curator-pulse-go/internal/pulse"
 	"os"
 )
 

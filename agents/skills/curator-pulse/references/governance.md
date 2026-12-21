@@ -3,11 +3,11 @@
 Use one existing admitted Pulse executable and one explicitly selected, owner-held
 product card at its actual location.
 
-The canonical entrypoint is `cmd/haligward-pulse`; compatibility `cmd/pulse`
+The canonical entrypoint is `cmd/curator-pulse`; compatibility `cmd/pulse`
 exposes the same CLI behavior.
 
 ```text
-haligward-pulse me --local-unsigned --view governance --card ABS --revision sha256:LOWERCASE64HEX --format json
+curator-pulse me --local-unsigned --view governance --card ABS --revision sha256:LOWERCASE64HEX --format json
 ```
 
 The same caller/file/content-pin checks as the [query contract](query-contract.md)
@@ -18,8 +18,8 @@ principals/keys are validated, including unselected records. V5 YAML rejects
 aliases, merges, explicit tags, nulls, duplicate keys and extra documents.
 
 Use the session's existing caller localpart from the first non-empty
-`HALIGWARD_PULSE_AGENT` → `ARCHON_PULSE_AGENT` → `SWARMA_PULSE_AGENT` →
-`A2A_AGENT`. All four are unverified local claims under `single-user local trust`,
+`CURATOR_PULSE_AGENT` → `HALIGWARD_PULSE_AGENT` → `ARCHON_PULSE_AGENT` → `SWARMA_PULSE_AGENT` →
+`A2A_AGENT`. All five are unverified local claims under `single-user local trust`,
 not cryptographic proof. V5 agent names and scopes use the
 closed responsibility, not the free-text role title. Exactly one chat agent must
 match. Human contacts do not become callers. A valid chat service has profile=null;

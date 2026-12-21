@@ -1,12 +1,12 @@
 ---
-name: haligward-pulse
+name: curator-pulse
 description: Use the shipped Pulse CLI for local unsigned self, environment, discovery or declared-governance views, apply naming rules for new agents, interpret identity/source boundaries, or select the product-card validator, converter and change checker. Account registration, runtime launch and proposed signed or plugin interfaces are separate operations.
 ---
 
-# Use Haligward Pulse
+# Use Curator Pulse
 
 Read [the query contract](references/query-contract.md) for the complete input, trust
-and output boundary. Use the shipped `haligward-pulse me --local-unsigned` (compatibility `pulse`) command for a
+and output boundary. Use the shipped `curator-pulse me --local-unsigned` (compatibility `pulse`, `haligward-pulse`) command for a
 self-only view of one explicitly selected `product-card/v3` or `product-card/v4` snapshot, with output
 schema `pulse-view/v1`. Add `--view environment` for self declarations from one
 v3 product or v1 company card. Explicit `--view discovery` returns caller-relative
@@ -43,7 +43,7 @@ use the naming schemes supported by the selected card and installed reader.
 
 ## Select the interface and inputs
 
-- Select an existing admitted binary or build the repository's canonical `cmd/haligward-pulse` (compatibility `cmd/pulse`) as
+- Select an existing admitted binary or build the repository's canonical `cmd/curator-pulse` (compatibility `cmd/pulse`) as
   shown below, using the supported fixed Go toolchain in the
   [build guide](references/build-and-tools.md#build-and-run). Native qualification is macOS arm64;
   do not infer another platform's qualification from it. Before attributing a
@@ -54,8 +54,8 @@ use the naming schemes supported by the selected card and installed reader.
   canonical/current-card assertion. Do not copy or relocate a real card to change
   its path interpretation.
 - Use the invoking session's existing public caller localpart: the first non-empty
-  `HALIGWARD_PULSE_AGENT` → `ARCHON_PULSE_AGENT` → `SWARMA_PULSE_AGENT` →
-  `A2A_AGENT`. All four remain unverified local claims under `single-user local trust`,
+  `CURATOR_PULSE_AGENT` → `HALIGWARD_PULSE_AGENT` → `ARCHON_PULSE_AGENT` → `SWARMA_PULSE_AGENT` →
+  `A2A_AGENT`. All five remain unverified local claims under `single-user local trust`,
   not cryptographic proof. Resolution is
   exact `binding.identity_prefix + member.id` for v3 chat members, through the
   declared or default binding. For v4/v5 chat agents, match the exact localpart of
@@ -82,15 +82,15 @@ remain trusted writers; these checks do not isolate same-UID processes.
 ## Inert example and nearby refusal
 
 These commands use only the repository's synthetic fixture. Run from the
-repository root when building and executing are authorized. `.temp/bin/haligward-pulse` is
+repository root when building and executing are authorized. `.temp/bin/curator-pulse` is
 a local build destination, not a claim that a binary is already installed on PATH.
 
 ```sh
 mkdir -p .temp/bin
-GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o .temp/bin/haligward-pulse ./cmd/haligward-pulse
+GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o .temp/bin/curator-pulse ./cmd/curator-pulse
 pulse_card="$(pwd -P)/docs/fixtures/v4/full/source-v3.json"
 pulse_revision='sha256:70ec21346a86efda80dfcf0433b0405acf41ab25751b00b1fdcad25ee504fc11'
-HALIGWARD_PULSE_AGENT=station_beacon_orch .temp/bin/haligward-pulse me --local-unsigned \
+CURATOR_PULSE_AGENT=station_beacon_orch .temp/bin/curator-pulse me --local-unsigned \
   --card "$pulse_card" --revision "$pulse_revision" --format json
 ```
 
@@ -111,7 +111,7 @@ The project location is `../beacon`, relative to the actual `source.card_root`
 Keep the same fixture, context and pin, and omit the required explicit mode:
 
 ```sh
-HALIGWARD_PULSE_AGENT=station_beacon_orch .temp/bin/haligward-pulse me \
+CURATOR_PULSE_AGENT=station_beacon_orch .temp/bin/curator-pulse me \
   --card "$pulse_card" --revision "$pulse_revision" --format json
 ```
 
@@ -269,8 +269,8 @@ Choose these explicit repository entrypoints only for their own task:
 The [tool table](references/build-and-tools.md#tools) gives exact build/invocation
 commands. Pulse has no plugin registration API, remote enrollment, account
 registration or launcher. No extension-registration example applies to this
-implementation. The `.codex/skills/haligward-pulse` and
-`.claude/skills/haligward-pulse` repository links point to this source directory for
+implementation. The `.codex/skills/curator-pulse` and
+`.claude/skills/curator-pulse` repository links point to this source directory for
 runtimes that support project-local skill discovery. They do not install a global
 skill, change a selected profile, register an identity or prove runtime adoption.
 Use the chosen environment's supported reviewed packaging/adoption route for

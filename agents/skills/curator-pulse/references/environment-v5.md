@@ -1,22 +1,22 @@
 # V5 declared environment and explicit targets
 
-`haligward-pulse me --local-unsigned --view environment` (compatibility `pulse`) accepts one strict pinned
+`curator-pulse me --local-unsigned --view environment` (compatibility `pulse`, `haligward-pulse`) accepts one strict pinned
 `product-card/v5` in addition to the existing v3 product/company self contract.
 It validates the original complete document before resolving the invoking
-caller localpart from the first non-empty `HALIGWARD_PULSE_AGENT` →
-`ARCHON_PULSE_AGENT` → `SWARMA_PULSE_AGENT` → `A2A_AGENT`. All four are
+caller localpart from the first non-empty `CURATOR_PULSE_AGENT` → `HALIGWARD_PULSE_AGENT` →
+`ARCHON_PULSE_AGENT` → `SWARMA_PULSE_AGENT` → `A2A_AGENT`. All five are
 unverified local claims under `single-user local trust`, not cryptographic proof.
 No caller override, referenced source read, configuration lookup, network operation,
 card write or runtime launch is introduced.
 
-Use the canonical `cmd/haligward-pulse` binary; `cmd/pulse` remains the
+Use the canonical `cmd/curator-pulse` binary; `cmd/pulse` remains the
 compatibility entrypoint with the same CLI behavior.
 
 ```sh
-.temp/bin/haligward-pulse me --local-unsigned --view environment \
+.temp/bin/curator-pulse me --local-unsigned --view environment \
   --card /absolute/path/product-card.yaml --revision sha256:LOWERCASE64HEX \
   --format json
-.temp/bin/haligward-pulse me --local-unsigned --view environment --member vault_dev \
+.temp/bin/curator-pulse me --local-unsigned --view environment --member vault_dev \
   --card /absolute/path/product-card.yaml --revision sha256:LOWERCASE64HEX \
   --format json
 ```

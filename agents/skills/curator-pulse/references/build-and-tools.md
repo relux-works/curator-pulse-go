@@ -9,10 +9,10 @@ remain separate from actual cards and independently admitted custody.
 
 ## Build and run
 
-The canonical CLI is `cmd/haligward-pulse`; `cmd/pulse` remains a compatibility
+The canonical CLI is `cmd/curator-pulse`; `cmd/pulse` remains a compatibility
 entrypoint with the same behavior. Caller context selects the first non-empty
-`HALIGWARD_PULSE_AGENT` → `ARCHON_PULSE_AGENT` → `SWARMA_PULSE_AGENT` →
-`A2A_AGENT`. All four are unverified local claims under `single-user local trust`,
+`CURATOR_PULSE_AGENT` → `HALIGWARD_PULSE_AGENT` → `ARCHON_PULSE_AGENT` → `SWARMA_PULSE_AGENT` →
+`A2A_AGENT`. All five are unverified local claims under `single-user local trust`,
 not cryptographic proof.
 
 Use Go 1.25.12 or a newer fixed toolchain (the Go 1.26 branch requires 1.26.5 or newer). This includes the rooted-filesystem fix for
@@ -87,23 +87,23 @@ be confirmed; inspect the result before any retry. See [converter inputs and pub
 | Converter | `.temp/bin/card-v4-convert --root ROOT --source SOURCE --inputs INPUTS --destination DESTINATION` | Explicit complete destination; fixed receipt or safe refusal |
 | Change-check build | `go build -o .temp/bin/card-v4-check-change ./cmd/card-v4-check-change` | Ignored `.temp/bin/` executable |
 | Change checker | `.temp/bin/card-v4-check-change --root ROOT --prior PRIOR --prior-sha256 HASH --candidate CANDIDATE --candidate-sha256 HASH --rollback ROLLBACK --rollback-sha256 HASH --pilot PRODUCT/MEMBER --source-manifest MANIFEST --reservations PREMISES` | Fixed receipt or safe refusal; no writes |
-| Pulse build | `GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o .temp/bin/haligward-pulse ./cmd/haligward-pulse` | Ignored `.temp/bin/` executable |
+| Pulse build | `GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o .temp/bin/curator-pulse ./cmd/curator-pulse` | Ignored `.temp/bin/` executable |
 | Pulse compatibility build | `GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o .temp/bin/pulse ./cmd/pulse` | Compatibility executable with the same CLI behavior |
-| Pulse query | `.temp/bin/haligward-pulse me --local-unsigned --card ABS --revision sha256:HASH --format json` | Self-only JSON or safe refusal; exact content pin and public `HALIGWARD_PULSE_AGENT` context (legacy fallbacks above) |
-| Declared environment | `.temp/bin/haligward-pulse me --local-unsigned --view environment --card ABS --revision sha256:HASH --format json` | v2 self declarations from one product/company card |
-| Caller discovery | `.temp/bin/haligward-pulse me --local-unsigned --view discovery --card ABS --revision sha256:HASH --sources ABS --sources-revision sha256:HASH --root ABS --format json` | v2 caller-relative graph from explicit pinned local sources |
-| Declared routes | `.temp/bin/haligward-pulse me --local-unsigned --view routes --card ABS --revision sha256:HASH --format json` | v4 hierarchy plus declaration-only DM and room routes |
-| One-card hierarchy | `.temp/bin/haligward-pulse me --local-unsigned --view hierarchy --card ABS --revision sha256:HASH --format json` | v3 caller-relative graph from one pinned v3/v4 product card |
+| Pulse query | `.temp/bin/curator-pulse me --local-unsigned --card ABS --revision sha256:HASH --format json` | Self-only JSON or safe refusal; exact content pin and public `CURATOR_PULSE_AGENT` context (legacy fallbacks above) |
+| Declared environment | `.temp/bin/curator-pulse me --local-unsigned --view environment --card ABS --revision sha256:HASH --format json` | v2 self declarations from one product/company card |
+| Caller discovery | `.temp/bin/curator-pulse me --local-unsigned --view discovery --card ABS --revision sha256:HASH --sources ABS --sources-revision sha256:HASH --root ABS --format json` | v2 caller-relative graph from explicit pinned local sources |
+| Declared routes | `.temp/bin/curator-pulse me --local-unsigned --view routes --card ABS --revision sha256:HASH --format json` | v4 hierarchy plus declaration-only DM and room routes |
+| One-card hierarchy | `.temp/bin/curator-pulse me --local-unsigned --view hierarchy --card ABS --revision sha256:HASH --format json` | v3 caller-relative graph from one pinned v3/v4 product card |
 | Go tests | `go test -count=1 ./...` | All selected test lanes; isolated temporary fixtures |
 | Race checks | `go test -race -count=1 ./...` | Race-enabled results for all packages |
-| Declared governance | `.temp/bin/haligward-pulse me --local-unsigned --view governance --card ABS --revision sha256:HASH --format json` | v5 self-only JSON with declared owner public records/meta-keeper from one v3/v4/v5 card; no authority verification |
+| Declared governance | `.temp/bin/curator-pulse me --local-unsigned --view governance --card ABS --revision sha256:HASH --format json` | v5 self-only JSON with declared owner public records/meta-keeper from one v3/v4/v5 card; no authority verification |
 | Go vet | `go vet -p 2 ./...` | Static diagnostics |
 | Coverage | `go test -coverprofile=.temp/coverage.out ./...` | `.temp/coverage.out`; inspect with `go tool cover -func=.temp/coverage.out` |
 | Git | `git diff --check`; `git verify-commit HEAD` | Whitespace/signature diagnostics |
 
 The optional v3 integration lane selects the first non-empty
-`HALIGWARD_PULSE_V3_INTEGRATION_INPUT` → `ARCHON_PULSE_V3_INTEGRATION_INPUT` →
+`CURATOR_PULSE_V3_INTEGRATION_INPUT` → `HALIGWARD_PULSE_V3_INTEGRATION_INPUT` → `ARCHON_PULSE_V3_INTEGRATION_INPUT` →
 `SWARMA_PULSE_V3_INTEGRATION_INPUT` → `CARD_V3_INTEGRATION_INPUT`, taking an
 explicit source without copying its values:
-`HALIGWARD_PULSE_V3_INTEGRATION_INPUT=/absolute/path/product-card.yaml go test -count=1 ./internal/cardv4 -run TestV3SuppliedCard`.
+`CURATOR_PULSE_V3_INTEGRATION_INPUT=/absolute/path/product-card.yaml go test -count=1 ./internal/cardv4 -run TestV3SuppliedCard`.
 That lane checks the recorded 9-member, 8-project, 4-profile baseline; it is skipped when no input is selected.
