@@ -81,7 +81,7 @@ conversion and preserve logical ids, relation targets, profile selection, route 
 | Legacy conversion | Default and explicit source binding; complete v4 selects legacy-exact for all existing chat members. | Missing pin, wrong rehashed id, changed MXID/connection/key, duplicate identity or old-reader reinterpretation refuses without output. |
 | Mixed cutover | One new-tuple pilot, unchanged non-pilots, exact prior-record rollback. | Non-pilot mutation or partially written card refuses; no registration follows from conversion. |
 | Service | Complete zero-selector a2a service and parent-native service; seven-stage evidence remains outside the card. | Implicit owner selectors, a profile/model/session, or a2a on parent-native refuses specifically. |
-| Location | Local sibling and declared remote reference preserve original targets. | Absolute/home/empty path, symlink escape or remote interpreted as missing local path refuses. |
+| Location | Local sibling and declared remote reference preserve original targets. | Absolute, home-tilde, or empty path, symlink escape or remote interpreted as missing local path refuses. |
 | Carry-over | Profile locks, manager modes, topology, room/owner selectors, existing non-chat routes and a populated optional member station remain equal; absence of station remains valid. | Loss or change of the source station reference, changed required selectors, profile selection, live state, credential fields or unknown keys refuse. |
 | Parser and bounds | UTF-8 document within explicit byte/count/depth/hop bounds; valid 64-character tuple. | Duplicate keys, tags/aliases/merge keys/multiple documents, oversized/deep input, 65-character tuple or truncation refuses. |
 

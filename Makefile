@@ -37,7 +37,7 @@ build:
 	@set -eu; \
 	out="$${OUT_DIR:-$$(mktemp -d "$${TMPDIR:-/tmp}/pulse-bin.XXXXXX")}"; \
 	mkdir -p "$$out"; \
-	for bin in curator-pulse pulse card-v4-validate card-v4-convert card-v4-check-change; do \
+	for bin in curator-pulse pulse haligward-pulse card-v4-validate card-v4-convert card-v4-check-change; do \
 		GOTOOLCHAIN=$(GOTOOLCHAIN) $(GO) build -trimpath -mod=readonly $(GO_FLAGS) -o "$$out/$$bin" "./cmd/$$bin"; \
 	done; \
 	printf 'built binaries in %s (default home: %s)\n' "$$out" "$(PULSE_HOME)"

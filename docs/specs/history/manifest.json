@@ -13,8 +13,8 @@
       "id": "local-unsigned-mvp-20261031",
       "path": "docs/specs/history/local-unsigned-mvp-20261031.md",
       "original_path": ".task-board/.resources/TASK-261031-ut2kgb/specs/accepted-local-unsigned-v3-contract-01.md",
-      "sha256": "d15030c7016535dc6937344658a34f417635db35cadc7e23545105321c64fcfa",
-      "bytes": 5084,
+      "sha256": "30ad45342ec039b43b91c717472ca9cb624f6b2a6703030f985660d6339ea653",
+      "bytes": 5086,
       "status": "historical design record; consult current contracts"
     },
     {
@@ -61,8 +61,8 @@
       "id": "governance-20261117",
       "path": "docs/specs/history/governance-20261117.md",
       "original_path": ".temp/TASK-261117-99dkfw/OWNER455-CARD-PULSE-CONTRACT-r2.md",
-      "sha256": "d99556fc3bc7ecce962d86c8d7270afa51fdb7fe8222d6100fc6f22c1311fcb4",
-      "bytes": 21200,
+      "sha256": "83fbd03da691e8e83ca7a272fff8ca1425012eab07f0ff6d48d6c317b6573ff9",
+      "bytes": 21188,
       "status": "historical design record; consult current contracts"
     },
     {

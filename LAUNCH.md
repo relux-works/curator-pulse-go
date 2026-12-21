@@ -63,7 +63,7 @@ Current-generation worker harnesses use Codex `gpt-6.1-sol` or Claude
 `claude-sonnet-5-5` through Sanctuary with the resolved profile environment. For
 Claude, select its managed home and the matching vendor/model rather than the
 Codex-specific plan above. The Lead adversarially reviews worker diffs and
-offloads heavy Go test, race, and vet suites to `work-mac` (with a private
+offloads heavy Go test, race, and vet suites to a `secondary` build host (with a private
 `0700` `TMPDIR` under `$HOME/Library/Caches`).
 
 ## 2. Profile Governance Rule
