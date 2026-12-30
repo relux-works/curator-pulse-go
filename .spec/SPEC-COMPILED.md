@@ -1,14 +1,14 @@
-# Haligward Pulse — Unified Compiled Specification
+# Curator Pulse — Unified Compiled Specification
 
 - **Project ID:** `proj_xd5glidyhdre7dpgbkmv47uoum`
-- **Board Sequence (`board_seq`):** `445`
+- **Board Sequence (`board_seq`):** `549`
 - **Published Nodes:** `27` (`49` support edges)
 
 ## Table of Contents
 
 - **1. Root Axioms (Foundational Invariants)**
-  - [`AXIOM-001` — AXIOM-001: Haligward Pulse — Desired Facts, Stable Seats & Explicit Authority Boundaries](./specs/AXIOM-001.md) (`accepted`)
-- **3. Normative Specifications (RFC 2119 / RFC 8174)**
+  - [`AXIOM-001` — AXIOM-001: Curator Pulse — Desired Facts, Stable Seats & Explicit Authority Boundaries](./specs/AXIOM-001.md) (`accepted`)
+- **5. Normative Specifications (RFC 2119 / RFC 8174)**
   - [`SPEC-002` — SPEC-002: Product Cards, Stable Seats & Preservation Architecture](./specs/SPEC-002.md) (`accepted`)
   - [`SPEC-003` — SPEC-003: Product-Card v3.1 Source Reader & Explicit Compatibility](./specs/SPEC-003.md) (`accepted`)
   - [`SPEC-004` — SPEC-004: Closed product-card/v4 Format & Admission Premises](./specs/SPEC-004.md) (`accepted`)
@@ -29,9 +29,9 @@
   - [`SPEC-019` — SPEC-019: Historical Signed-Caller Successor & Protected Source/Visibility Contract](./specs/SPEC-019.md) (`accepted`)
   - [`SPEC-020` — SPEC-020: Deferred Messaging/Launcher Integration & Per-Member Migration Gates](./specs/SPEC-020.md) (`accepted`)
   - [`SPEC-021` — SPEC-021: Skill Distribution, Reproducible Build Attribution & External Scratch Discipline](./specs/SPEC-021.md) (`accepted`)
-- **5. SSOT Registries & Schemas**
+- **7. SSOT Registries & Schemas**
   - [`REG-001` — REG-001: Closed Rule Registry, Open Inputs & Implementation/Adoption Boundary Register](./specs/REG-001.md) (`accepted`)
-- **7. Executable Conformance Suites**
+- **9. Executable Conformance Suites**
   - [`CONF-001` — CONF-001: V3/V4 Product-Card Conformance Corpus & Refusal Oracles](./specs/CONF-001.md) (`accepted`)
   - [`CONF-002` — CONF-002: Conversion, Atomic Publication & Pilot Change-Check Conformance Suite](./specs/CONF-002.md) (`accepted`)
   - [`CONF-003` — CONF-003: Pulse Local Query, Environment, Discovery, Hierarchy & Routes Conformance Suite](./specs/CONF-003.md) (`accepted`)
@@ -42,14 +42,14 @@
 
 ## 1. Root Axioms (Foundational Invariants)
 
-### AXIOM-001: Haligward Pulse — Desired Facts, Stable Seats & Explicit Authority Boundaries
+### AXIOM-001: Curator Pulse — Desired Facts, Stable Seats & Explicit Authority Boundaries
 
-- **Key:** `AXIOM-001` · **Type:** `axiom` · **State:** `accepted` · **Support:** `supported` · **Depth:** `0` · **Revision:** `r3` (`rev_242mwsvvj5zbkknackwp4x4mxq`)
+- **Key:** `AXIOM-001` · **Type:** `axiom` · **State:** `accepted` · **Support:** `supported` · **Depth:** `0` · **Revision:** `r4` (`rev_tm44lnkqc2fc6y5kztgje6tvvm`)
 - **Supports:** `SPEC-002`
 
 ## 1. Abstract, Scope & Non-Goals
 
-Haligward Pulse defines the authoritative declarative contract for desired product team topologies, stable logical member seats, bounded read-only projections, lossless card conversion, and deterministic validation.
+Curator Pulse defines the authoritative declarative contract for desired product team topologies, stable logical member seats, bounded read-only projections, lossless card conversion, and deterministic validation.
 
 ### Scope
 - Declarative product-card formats (`product-card/v3`, `product-card/v4`, `product-card/v5`) and company inventory format (`company-card/v1`).
@@ -57,10 +57,10 @@ Haligward Pulse defines the authoritative declarative contract for desired produ
 - Separation of desired declarations, observed runtime facts, cryptographic public descriptors, and operational authority.
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
-All operational side-effect systems referenced by card declarations are strictly **out of scope** for Haligward Pulse and interact only through abstract, explicitly versioned data contracts:
+All operational side-effect systems referenced by card declarations are strictly **out of scope** for Curator Pulse and interact only through abstract, explicitly versioned data contracts:
 - **External Messaging Transport & Account Registry (Out of Scope)** (e.g., Matrix homeserver or A2A messaging bridge): owns account registration, room creation, alias resolution, membership, power levels, JOINs, and message delivery. A card declaration MUST NOT be treated as proof of account existence, room membership, or transport readiness.
-- **External Supervised Session Host & Agent Launcher (Out of Scope)** (e.g., Haligward Sanctuary or agent runtime launcher): owns process lifecycles, session continuation, model execution, idle wakes, hook dispatch, and single-active-consumer custody. A card or Pulse query MUST NOT launch, restart, or mutate any session.
-- **External Key Custody & Secret Store (Out of Scope)** (e.g., hardware KMS or OS Keychain): owns private keys, signing operations, bearer tokens, and bootstrap credentials. Haligward Pulse MUST NOT read, store, export, or transmit private key material or credentials.
+- **External Supervised Session Host & Agent Launcher (Out of Scope)** (e.g., Curator Host or agent runtime launcher): owns process lifecycles, session continuation, model execution, idle wakes, hook dispatch, and single-active-consumer custody. A card or Pulse query MUST NOT launch, restart, or mutate any session.
+- **External Key Custody & Secret Store (Out of Scope)** (e.g., hardware KMS or OS Keychain): owns private keys, signing operations, bearer tokens, and bootstrap credentials. Curator Pulse MUST NOT read, store, export, or transmit private key material or credentials.
 - **External Authority, Grant & Namespace Allocator (Out of Scope)** (e.g., cryptographic grant registry or zone CAS allocator): owns cryptographic caller endorsement, owner grant issuance, and atomic namespace reservations.
 - **External Version-Control & Source Custody System (Out of Scope)** (e.g., Git hosting or snapshot custodian): owns commit signing, canonical branch custody, and snapshot distribution.
 
@@ -79,7 +79,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ## 3. State Machine, Three-Valued Verdict Semantics & Data Model
 
-All Haligward Pulse evaluation pipelines operate under deterministic three-valued verdict semantics:
+All Curator Pulse evaluation pipelines operate under deterministic three-valued verdict semantics:
 
 | Verdict | Semantics | Output Contract | Side Effects |
 | --- | --- | --- | --- |
@@ -99,13 +99,13 @@ No specification or fixture pass MAY claim a higher maturity tier than its execu
 ## 4. Wire / CLI / Config / Registry Contract
 
 - **Closed Schemas:** All v4, v5, company-v1, manifest, and query-view objects are strictly closed; unknown fields, duplicate keys, null values (except explicitly enumerated nullable output/document slots), YAML tags/aliases/merges (in v4/v5), and extra YAML documents MUST refuse.
-- **Explicit Selectors:** All CLI entrypoints (`haligward-pulse`, compatibility `pulse`, `card-v4-validate`, `card-v4-convert`, `card-v4-check-change`) MUST require explicit flags for mode, paths, and exact `sha256:` byte pins where applicable. Missing selectors MUST refuse with exit `2` before opening any input file.
+- **Explicit Selectors:** All CLI entrypoints (`curator-pulse`, compatibility `pulse`, `card-v4-validate`, `card-v4-convert`, `card-v4-check-change`) MUST require explicit flags for mode, paths, and exact `sha256:` byte pins where applicable. Missing selectors MUST refuse with exit `2` before opening any input file.
 - **Safe Diagnostics:** Diagnostics MUST follow the closed format `RULE <rule_name>: <safe_location>\n` (or `<rule_name>` mapped to FORMAT v3.1 `R1`–`R16` in v3 validation mode). Diagnostics MUST NEVER echo raw input values, input-controlled mapping keys, filesystem paths, secrets, parser exception text, or stack traces.
 - **Zero Silent Repair:** No reader MAY auto-strip unsupported fields, truncate overlong identifiers, invent missing host projects, normalize legacy logical keys, or fall back across schema versions or trust modes.
 
 ## 5. Honest Threat Model, Security & Access Control Invariants
 
-- **Single-UID Local Trust Limit:** The shipped local unsigned query mode (`--local-unsigned`) relies on an unverified local caller environment variable (`HALIGWARD_PULSE_AGENT`, with lower-precedence fallback `A2A_AGENT` and optional deprecated aliases). Any process running as the same OS UID can impersonate another valid member by setting that variable. Outputs MUST carry `caller.cryptographically_verified: false`, `caller.trust: "single-user local trust"`, and `known_limit: "caller not cryptographically verified; single-user local trust"`.
+- **Single-UID Local Trust Limit:** The shipped local unsigned query mode (`--local-unsigned`) relies on an unverified local caller environment variable (`CURATOR_PULSE_AGENT`, with lower-precedence fallback `A2A_AGENT` and optional deprecated aliases). Any process running as the same OS UID can impersonate another valid member by setting that variable. Outputs MUST carry `caller.cryptographically_verified: false`, `caller.trust: "single-user local trust"`, and `known_limit: "caller not cryptographically verified; single-user local trust"`.
 - **Byte-Integrity vs. Authority:** A verified SHA-256 content pin proves only that the read bytes matched the caller-supplied digest. It MUST NOT be treated as proof of provenance, canonicality, freshness, private-key possession, account registration, or execution authority.
 - **Trusted OS Principals & Filesystem Ancestry:** Input readers enforce `getuid() == geteuid()`, regular owner-held files (<= 1 MiB), and nonsymlink ancestor directories owned by root or the invoking UID without group/world write bits. Root and same-UID writers remain trusted principals outside Pulse's threat boundary.
 - **Rooted Containment:** Filesystem layout and publication operations MUST use a fixed Go toolchain (`>= 1.25.12` or `>= 1.26.5`) carrying the `os.Root` containment repair for CVE-2026-39822; trailing-separator escapes and symlink hops MUST refuse before destination access.
@@ -126,17 +126,17 @@ All derived specifications (`SPEC-002` through `SPEC-021`) and closed registries
 
 ---
 
-## 3. Normative Specifications (RFC 2119 / RFC 8174)
+## 5. Normative Specifications (RFC 2119 / RFC 8174)
 
 ### SPEC-002: Product Cards, Stable Seats & Preservation Architecture
 
-- **Key:** `SPEC-002` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `1` · **Revision:** `r6` (`rev_sgz6l57dugnt6l5u5j3qgumq7m`)
+- **Key:** `SPEC-002` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `1` · **Revision:** `r7` (`rev_u4q6kqzepk5ev6bzamfhphmgp4`)
 - **Grounded On:** `AXIOM-001`
 - **Supports:** `SPEC-003`, `SPEC-017`, `SPEC-018`, `SPEC-020`
 
 ## 1. Abstract, Scope & Non-Goals
 
-Haligward Pulse defines a unified declarative architecture for product cards, immutable logical member seats, lossless versioned conversion, and bounded read-only organizational projections. A product card declares the desired team topology, project locations, profile selections, execution bindings, and communication routes of one product.
+Curator Pulse defines a unified declarative architecture for product cards, immutable logical member seats, lossless versioned conversion, and bounded read-only organizational projections. A product card declares the desired team topology, project locations, profile selections, execution bindings, and communication routes of one product.
 
 ### Scope
 - Core domain model separating Product, Project, Logical Member Seat, Execution Binding, Messaging Connection, Profile Selection, and Structural Topology.
@@ -146,7 +146,7 @@ Haligward Pulse defines a unified declarative architecture for product cards, im
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Messaging Transport & Account Provisioning (Out of Scope)** (e.g., Matrix homeserver or A2A messaging bridge): owns account registration, MXID reservation enforcement, room provisioning, federation JOINs, power levels, and message transport. Declaring a member or room in a product card MUST NOT create accounts, join rooms, or prove membership.
-- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Haligward Sanctuary or agent runtime launcher): owns process startup, session continuation, model execution, idle wakes, hook dispatch, and single-active-consumer custody. Product cards and Pulse queries MUST NOT launch or mutate sessions.
+- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Curator Host or agent runtime launcher): owns process startup, session continuation, model execution, idle wakes, hook dispatch, and single-active-consumer custody. Product cards and Pulse queries MUST NOT launch or mutate sessions.
 - **External Key Custody & Secret Store (Out of Scope)** (e.g., hardware KMS or OS Keychain): owns private keys, signing tokens, and bootstrap credentials. No secret, credential handle, or private key material MAY appear in a product card.
 - **External Version-Control & Canonical Writer Custody (Out of Scope)** (e.g., Git hosting or repository custodian): owns canonical branch custody, commit signing, and snapshot distribution.
 
@@ -261,7 +261,7 @@ flowchart LR
 
 ### SPEC-003: Product-Card v3.1 Source Reader & Explicit Compatibility
 
-- **Key:** `SPEC-003` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `2` · **Revision:** `r5` (`rev_m2usfigmjqdy77aemmppgmzjj4`)
+- **Key:** `SPEC-003` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `2` · **Revision:** `r6` (`rev_spnonctbw2mhhhscclequgblni`)
 - **Grounded On:** `SPEC-002`
 - **Supports:** `CONF-001`, `SPEC-004`
 
@@ -278,7 +278,7 @@ This specification defines the normative `product-card/v3` (FORMAT v3.1) source 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Messaging Transport & Account Registry (Out of Scope)** (e.g., Matrix homeserver or A2A messaging bridge): owns account existence, legacy registration, room resolution, and membership. Validating a v3 card MUST NOT probe accounts or authorize legacy registration.
 - **External Legacy Validators or Subprocesses (Out of Scope)** (e.g., historical Ruby validators): a conforming v3.1 reader MUST be self-contained and MUST NOT spawn child processes or delegate validation to an external interpreter.
-- **External Session Host & Launcher (Out of Scope)** (e.g., Haligward Sanctuary or agent runtime launcher): owns profile installation and runtime execution.
+- **External Session Host & Launcher (Out of Scope)** (e.g., Curator Host or agent runtime launcher): owns profile installation and runtime execution.
 - **External Conversion & Publication (`SPEC-006`)**: reading a v3 card MUST be strictly read-only and MUST NOT rewrite or upgrade the card in place.
 
 ## 2. Terminology & Numbered Rule Inventory
@@ -355,7 +355,7 @@ card-v4-validate --version 3 [--check-layout --root <ABS_ROOT> --card-directory 
 - **YAML Bomb / Billion Laughs Defense:** Because v3.1 admits YAML anchors, aliases, and merge keys, readers MUST enforce strict raw byte (`1 MiB`), nesting depth (`32`), alias-cycle, and total expanded node (`1,000,000`) budgets BEFORE materializing Go structs or running semantic checks.
 - **No Raw Input Reflection:** Legacy logical keys may contain non-portable characters; diagnostics MUST use indexed locations (e.g., `$[3][3][2]`, `$.members[3].id`) and MUST NEVER print raw key names or field values.
 - **Zero Side Effects:** Reading a v3 card MUST NOT open network sockets, spawn subprocesses, write files, or probe local checkouts unless `--check-layout` is explicitly passed with an admitted `--root`.
-- **Optional External Integration Input Boundary:** The optional operator integration test (`HALIGWARD_PULSE_V3_INTEGRATION_INPUT`, fallback `CARD_V3_INTEGRATION_INPUT`) reads a caller-supplied path read-only without persisting its contents in the repository and reports skipped when unset.
+- **Optional External Integration Input Boundary:** The optional operator integration test (`CURATOR_PULSE_V3_INTEGRATION_INPUT`, fallback `CARD_V3_INTEGRATION_INPUT`) reads a caller-supplied path read-only without persisting its contents in the repository and reports skipped when unset.
 
 ## 6. Conformance Matrix, Vector Suites & Mutation/Race Gates
 
@@ -372,7 +372,7 @@ card-v4-validate --version 3 [--check-layout --root <ABS_ROOT> --card-directory 
 
 ### SPEC-004: Closed product-card/v4 Format & Admission Premises
 
-- **Key:** `SPEC-004` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `3` · **Revision:** `r5` (`rev_qo7oupeecjrxuxp2ohcq3a57ju`)
+- **Key:** `SPEC-004` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `3` · **Revision:** `r6` (`rev_cnmk3vzk5lwadba5btuquznxiu`)
 - **Grounded On:** `SPEC-003`
 - **Supports:** `CONF-001`, `SPEC-005`, `SPEC-012`, `SPEC-014`, `SPEC-015`
 
@@ -388,7 +388,7 @@ This specification defines the complete, closed `product-card/v4` document forma
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Messaging Transport & Account Provisioning (Out of Scope)** (e.g., Matrix homeserver or A2A messaging bridge): owns account creation, MXID allocation, room JOINs, power levels, and message routing. A valid `product-card/v4` authorizes ZERO registrations or room operations.
-- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Haligward Sanctuary or agent runtime launcher): owns session startup, profile installation, and enforcement of runtime `service_session_forbidden`.
+- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Curator Host or agent runtime launcher): owns session startup, profile installation, and enforcement of runtime `service_session_forbidden`.
 - **External Reservation & Source Custody Store (Out of Scope)** (e.g., VCS host or atomic namespace allocator): supplies independently admitted `LegacySource` bytes and `reviewed_reservation_premises`; `product-card/v4` readers MUST NOT fetch missing sources or allocate reservations.
 - **External Key Custody & Secret Store (Out of Scope)** (e.g., hardware KMS or OS Keychain): credentials and private handles are strictly forbidden inside `product-card/v4`.
 
@@ -522,7 +522,7 @@ mxid      = "@" + localpart + ":" + <connection.server_name>
 
 ### SPEC-005: Read-Only Card Validator, Rooted Layout & Deterministic Diagnostics
 
-- **Key:** `SPEC-005` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `5` · **Revision:** `r5` (`rev_6uewqwihdwurfkzkblelgxy4ee`)
+- **Key:** `SPEC-005` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `5` · **Revision:** `r6` (`rev_jyyhl2hrljfh2rjspglaw3r6ma`)
 - **Grounded On:** `CONF-001`, `SPEC-004`
 - **Supports:** `SPEC-006`, `SPEC-008`
 
@@ -538,7 +538,7 @@ This specification defines the normative behavior of the read-only product-card 
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Version-Control & Source Custody (Out of Scope)** (e.g., Git hosting or artifact store): supplies admitted manifest/source bytes and reservation files; the validator MUST NOT fetch missing sources or allocate reservations.
-- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Haligward Sanctuary or agent runtime launcher): enforces live `service_session_forbidden` and session custody; static validation grants no launch permission.
+- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Curator Host or agent runtime launcher): enforces live `service_session_forbidden` and session custody; static validation grants no launch permission.
 - **External Messaging Transport & Account Registry (Out of Scope)** (e.g., Matrix homeserver or A2A bridge): room existence, alias resolution, and membership are never probed during validation.
 - **Explicit Card Conversion & Writing (`SPEC-006`)**: `card-v4-validate` is strictly read-only and MUST NEVER create or modify product artifacts.
 
@@ -627,7 +627,7 @@ card-v4-validate [flags] <CARD_FILE>
 
 ### SPEC-006: Explicit v3-to-v4 Conversion & Atomic Destination Publication
 
-- **Key:** `SPEC-006` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `6` · **Revision:** `r5` (`rev_57huhpyapfs6yl56edv2k3up44`)
+- **Key:** `SPEC-006` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `6` · **Revision:** `r6` (`rev_scehmpfnuy2hkkqmjxb7bvdbx4`)
 - **Grounded On:** `SPEC-005`
 - **Supports:** `CONF-002`, `SPEC-007`
 
@@ -643,7 +643,7 @@ This specification defines the normative contract for explicit, deterministic, l
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Messaging Transport & Account Provisioning (Out of Scope)** (e.g., Matrix homeserver or A2A bridge): conversion MUST NOT register accounts, probe accounts, join rooms, or alter subscriptions on any server.
-- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Haligward Sanctuary or agent runtime launcher): conversion MUST NOT start, stop, or reconfigure any running agent or service.
+- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Curator Host or agent runtime launcher): conversion MUST NOT start, stop, or reconfigure any running agent or service.
 - **External Per-Member Cutover & Rollback Execution (Out of Scope)** (`SPEC-007`, `SPEC-020`): conversion preserves EVERY existing chat member as `legacy-exact`; it never executes per-member cutover or live card replacement automatically.
 - **External Storage Hardware & Filesystem Durability Guarantees (Out of Scope)**: directory fsync completion reports OS kernel acknowledgment only; hardware cache volatility and uncatchable power loss remain external.
 
@@ -739,7 +739,7 @@ All operational keys are exact and **case-sensitive** (case-folded variants, inc
 
 ### SPEC-007: Read-Only Pilot Change Checker & Exact Byte-for-Byte Rollback Verification
 
-- **Key:** `SPEC-007` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `7` · **Revision:** `r5` (`rev_wtmoqlzxmtv2lzmqqnxs44gjzm`)
+- **Key:** `SPEC-007` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `7` · **Revision:** `r6` (`rev_todmyb34zynv7osr4hnpn44dtq`)
 - **Grounded On:** `SPEC-006`
 - **Supports:** `CONF-002`, `SPEC-020`
 
@@ -757,7 +757,7 @@ This specification defines the normative contract for `card-v4-check-change` (CL
 - **External Per-Member Cutover & Rollback Execution (Out of Scope)** (`SPEC-020`): a passing `change-valid` receipt proves ONLY desired-card validity and byte-exact rollback equivalence; it MUST NOT perform card publication, registration, consumer stop/start, session restart, or live rollback.
 - **External Version-Control & Custodian Handoff (Out of Scope)** (e.g., Git host or card custodian): supplies authorized snapshots and expected SHA-256 digests; a matching caller-supplied hash proves byte integrity only, NOT Git commit provenance or canonical approval.
 - **External Messaging Transport & Account Registry (Out of Scope)** (e.g., Matrix homeserver or A2A bridge): no account check, room JOIN, or subscription sync occurs.
-- **External Supervised Session Host (Out of Scope)** (e.g., Haligward Sanctuary): runtime enforcement of `service_session_forbidden` and single-active-consumer custody remain outside this verifier.
+- **External Supervised Session Host (Out of Scope)** (e.g., Curator Host): runtime enforcement of `service_session_forbidden` and single-active-consumer custody remain outside this verifier.
 
 ## 2. Terminology & Numbered Rule Inventory
 
@@ -837,24 +837,24 @@ card-v4-check-change \
 
 ### SPEC-008: Explicit Local Unsigned Self Query & Trusted Input Custody
 
-- **Key:** `SPEC-008` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `6` · **Revision:** `r5` (`rev_pzgp535pjk6xzandyp43yhqsry`)
+- **Key:** `SPEC-008` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `6` · **Revision:** `r6` (`rev_fmtvhwxqhmhgez4rfsbhbepcq4`)
 - **Grounded On:** `SPEC-005`
 - **Supports:** `CONF-003`, `SPEC-009`, `SPEC-011`, `SPEC-019`, `SPEC-021`
 
 ## 1. Abstract, Scope & Non-Goals
 
-This specification defines the normative baseline contract for `haligward-pulse me --local-unsigned` (compatibility binary `pulse`): a strictly read-only, single-card, self-only local query that validates one explicitly pinned `product-card/v3` or `product-card/v4` snapshot under strict filesystem and UID trust checks and emits a closed `pulse-view/v1` JSON document.
+This specification defines the normative baseline contract for `curator-pulse me --local-unsigned` (compatibility binary `pulse`): a strictly read-only, single-card, self-only local query that validates one explicitly pinned `product-card/v3` or `product-card/v4` snapshot under strict filesystem and UID trust checks and emits a closed `pulse-view/v1` JSON document.
 
 ### Scope
-- CLI entrypoint (`cmd/haligward-pulse`, compatibility `cmd/pulse`), explicit mode/flag grammar, and exit code contract (`0`/`1`/`2`).
-- Unverified local caller context resolution (`HALIGWARD_PULSE_AGENT` primary, lower-precedence generic fallback `A2A_AGENT`, plus optional deprecated pre-rebrand compatibility aliases between them).
+- CLI entrypoint (`cmd/curator-pulse`, compatibility `cmd/pulse`), explicit mode/flag grammar, and exit code contract (`0`/`1`/`2`).
+- Unverified local caller context resolution (`CURATOR_PULSE_AGENT` primary, lower-precedence generic fallback `A2A_AGENT`, plus optional deprecated pre-rebrand compatibility aliases between them).
 - Single-UID trust boundary and strict nonsymlink, owner-held, non-group/world-writable filesystem ancestry verification.
 - Complete closed `pulse-view/v1` JSON output schema, v3 vs. v4 local-snapshot validation semantics, and safe refusal codes.
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Cryptographic Caller Attestation & Visibility Policy (Out of Scope)** (`SPEC-019`): `--local-unsigned` does NOT verify signatures, caller certificates, or host-configured signer lists; signed-caller flags MUST refuse (`usage`).
 - **External Messaging Transport & Account Registry (Out of Scope)** (e.g., Matrix homeserver or A2A bridge): Pulse MUST NOT look up accounts, verify registration, probe rooms, or deduplicate message events.
-- **External Supervised Session Host & Agent Launcher (Out of Scope)** (e.g., Haligward Sanctuary): Pulse MUST NOT launch sessions, read home directories, inspect runtime PIDs, or grant operational authority.
+- **External Supervised Session Host & Agent Launcher (Out of Scope)** (e.g., Curator Host): Pulse MUST NOT launch sessions, read home directories, inspect runtime PIDs, or grant operational authority.
 - **External Secret Store & Key Custody (Out of Scope)** (e.g., OS Keychain or hardware KMS): Pulse MUST NOT access credential stores or signing keys.
 
 ## 2. Terminology & Numbered Rule Inventory
@@ -864,7 +864,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 | Rule ID | State | Normative Requirement |
 | --- | --- | --- |
 | `HP-SELF-001` | `decided` | Invocation MUST require explicit subcommand `me`, explicit mode `--local-unsigned`, explicit `--card <ABS_PATH>`, explicit `--revision sha256:<64HEX>`, and explicit `--format json`. Omitting `--local-unsigned` MUST NOT fall back to unsigned mode; unknown, duplicate, or unsupported flags MUST refuse `usage` (exit `2`) before opening any file. |
-| `HP-SELF-002` | `decided` | Caller context MUST be taken from the first non-empty value in `HALIGWARD_PULSE_AGENT` -> (optional deprecated compatibility aliases) -> `A2A_AGENT`. It MUST be compared verbatim as a bare localpart against each chat-admitted member's derived localpart; exactly ONE match in the card is REQUIRED (else `caller_context`, `caller_unknown`, or `caller_ambiguous`). Non-chat members MUST NOT match; full MXIDs (`@user:host`) MUST refuse `caller_context`. |
+| `HP-SELF-002` | `decided` | Caller context MUST be taken from the first non-empty value in `CURATOR_PULSE_AGENT` -> (optional deprecated compatibility aliases) -> `A2A_AGENT`. It MUST be compared verbatim as a bare localpart against each chat-admitted member's derived localpart; exactly ONE match in the card is REQUIRED (else `caller_context`, `caller_unknown`, or `caller_ambiguous`). Non-chat members MUST NOT match; full MXIDs (`@user:host`) MUST refuse `caller_context`. |
 | `HP-SELF-003` | `decided` | Before reading bytes, the reader MUST enforce: `os.Getuid() == os.Geteuid()`; `--card` is an absolute, clean path (`filepath.Clean(p) == p`); every ancestor directory from `/` to the parent is a nonsymlink directory owned by `root` (`0`) or the invoking UID with mode bits `mode & 0o022 == 0` (no group/world write); and the target is a nonsymlink regular file owned by the invoking UID with `mode & 0o022 == 0` and size `<= 1 MiB` (`input_path`, `input_trust`, `input_limit`, `input_unreadable`). Opened fd metadata MUST be re-verified (`fstat`) before bounded read. |
 | `HP-SELF-004` | `decided` | Exact raw file bytes MUST match the lowercase 64-hex SHA-256 digest in `--revision sha256:<64HEX>` (`source_digest`), and the COMPLETE card graph MUST pass full validation (`SPEC-003` for v3, `SPEC-004` local-declarations-only for v4) BEFORE any projection is emitted (`card_invalid`). `product-card/v5` and `company-card/v1` MUST refuse (`unsupported_schema`) on the default view. |
 | `HP-SELF-005` | `decided` | Every output document MUST explicitly declare `mode: "local-unsigned"`, `caller.cryptographically_verified: false`, `caller.trust: "single-user local trust"`, `known_limit: "caller not cryptographically verified; single-user local trust"`, `source.freshness: "unknown"`, `source.observed_at: null`, and all `observations.*` states as `"unknown"`. |
@@ -894,7 +894,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ### CLI Syntax
 ```text
-haligward-pulse me --local-unsigned \
+curator-pulse me --local-unsigned \
   --card /absolute/clean/product-card.yaml \
   --revision sha256:<64-lowercase-hex> \
   --format json
@@ -941,7 +941,7 @@ haligward-pulse me --local-unsigned \
 
 ## 5. Honest Threat Model, Security & Access Control Invariants
 
-- **Same-UID Impersonation:** Any process running as the same OS UID can set `HALIGWARD_PULSE_AGENT` (or `A2A_AGENT`) to another valid member's localpart; `--local-unsigned` explicitly discloses this via `known_limit` and `caller.cryptographically_verified: false`.
+- **Same-UID Impersonation:** Any process running as the same OS UID can set `CURATOR_PULSE_AGENT` (or `A2A_AGENT`) to another valid member's localpart; `--local-unsigned` explicitly discloses this via `known_limit` and `caller.cryptographically_verified: false`.
 - **Shared Temp Ancestry Rejection:** A shared world-writable directory such as `/tmp` (`01777`) fails the `mode & 0o022 == 0` ancestor check by design; callers and tests MUST use an owner-held `0700` ancestry without weakening the reader.
 - **No Secrecy Over Readable Files:** Changing hidden bytes in the card necessarily changes the mandatory `--revision` SHA-256 fingerprint; self-only projection makes no claim of hiding card contents from an OS principal who has read permission on the card file.
 - **No Freshness From File Mtime:** `source.observed_at` MUST remain `null` and `source.freshness` MUST remain `"unknown"`; filesystem mtime is never provenance.
@@ -950,22 +950,22 @@ haligward-pulse me --local-unsigned \
 
 | Requirement | Conformance Suite | Executable Tests | Verification Gate |
 | --- | --- | --- | --- |
-| CLI selectors & env precedence (`HP-SELF-001`, `HP-SELF-002`) | `CONF-003` | `cmd/haligward-pulse/main_test.go`, `internal/pulse/env_test.go`, `internal/pulse/pulse_test.go` | Exact flag refusal (exit `2`), env precedence chain, unknown/ambiguous caller refusal |
+| CLI selectors & env precedence (`HP-SELF-001`, `HP-SELF-002`) | `CONF-003` | `cmd/curator-pulse/main_test.go`, `internal/pulse/env_test.go`, `internal/pulse/pulse_test.go` | Exact flag refusal (exit `2`), env precedence chain, unknown/ambiguous caller refusal |
 | UID & nonsymlink safe ancestry (`HP-SELF-003`) | `CONF-003` | `internal/pulse/root_trust_test.go`, `internal/pulse/pulse_test.go` | Symlink, FIFO, wrong owner, `0o022` writable dir/file, `uid != euid`, `> 1 MiB` refuse `input_trust`/`input_limit` |
 | V3 & V4 self-only projection (`HP-SELF-004`–`008`) | `CONF-003` | `internal/pulse/pulse_test.go`, `internal/pulse/v4_test.go`, `internal/pulse/federation_test.go` | Closed `pulse-view/v1` schema, undeclared v3 keeper project, hidden-data invariance (only pin changes), empty stdout on refusal |
-| Race & vet gate | `CONF-003` | `TMPDIR="$PRIVATE_0700_TMP" go test -race -count=1 ./internal/pulse ./cmd/haligward-pulse` | 0 data races, 0 vet warnings |
+| Race & vet gate | `CONF-003` | `TMPDIR="$PRIVATE_0700_TMP" go test -race -count=1 ./internal/pulse ./cmd/curator-pulse` | 0 data races, 0 vet warnings |
 
 ---
 
 ### SPEC-009: Legacy Declared Self Environment & Launch-Coordinate Boundary
 
-- **Key:** `SPEC-009` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `7` · **Revision:** `r5` (`rev_brcx3eeyxbaufpt55wylpb445y`)
+- **Key:** `SPEC-009` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `7` · **Revision:** `r6` (`rev_3dhrg5cahyiyigtx43kwdqszp4`)
 - **Grounded On:** `SPEC-008`
 - **Supports:** `CONF-003`, `SPEC-010`, `SPEC-016`
 
 ## 1. Abstract, Scope & Non-Goals
 
-This specification defines the normative contract for the legacy declared self-environment projection (`haligward-pulse me --local-unsigned --view environment`) over one explicitly pinned `product-card/v3` or `company-card/v1` snapshot, returning closed `pulse-view/v2` with `self.environment` (`pulse-environment/v1`), together with the closed optional member extension `pulse-member-environment/v1`.
+This specification defines the normative contract for the legacy declared self-environment projection (`curator-pulse me --local-unsigned --view environment`) over one explicitly pinned `product-card/v3` or `company-card/v1` snapshot, returning closed `pulse-view/v2` with `self.environment` (`pulse-environment/v1`), together with the closed optional member extension `pulse-member-environment/v1`.
 
 ### Scope
 - Closed optional member extension `pulse` (`schema: "pulse-member-environment/v1"`) on `product-card/v3` and `company-card/v1` members.
@@ -974,7 +974,7 @@ This specification defines the normative contract for the legacy declared self-e
 - Whole-card validation of all supplied member extensions prior to projecting only the caller's environment.
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
-- **External Supervised Session Host & Agent Launcher (Out of Scope)** (e.g., Haligward Sanctuary or agent runtime launcher): consumes declared environment coordinates only after independently admitting working root, profile installation, config profile, and proxy configuration; a `state: "complete"` declaration NEVER grants launch permission.
+- **External Supervised Session Host & Agent Launcher (Out of Scope)** (e.g., Curator Host or agent runtime launcher): consumes declared environment coordinates only after independently admitting working root, profile installation, config profile, and proxy configuration; a `state: "complete"` declaration NEVER grants launch permission.
 - **External Proxy & Network Configuration Provider (Out of Scope)**: symbolic `network.ref` and `a2a.config_profile` selectors are opaque names resolved solely by the downstream consumer's admitted config; Pulse never inspects proxy configs or dials networks.
 - **External Filesystem & Profile Custody (Out of Scope)**: Pulse validates declared relative coordinate syntax ONLY; it NEVER opens, stats, or checks existence/symlinks of `working_root`, `profiles_root`, or `profile.path`.
 - **Product-Card v5 Environment & Explicit Targets (`SPEC-016`)**: `product-card/v5` uses `pulse-view/v6` / `pulse-view/v7`; `product-card/v4` refuses `--view environment` (`unsupported_schema`).
@@ -1062,13 +1062,13 @@ All `SPEC-008` refusal codes apply, plus `environment_invalid` (exit `1`) for an
 
 ### SPEC-010: Company Inventory (company-card/v1) & Explicit Pinned-Source Discovery
 
-- **Key:** `SPEC-010` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `8` · **Revision:** `r5` (`rev_nul5acsosbxeoflcgqwwdi6acu`)
+- **Key:** `SPEC-010` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `8` · **Revision:** `r6` (`rev_pfkwkjuqzqfqvtdhal4i54x3ru`)
 - **Grounded On:** `SPEC-009`
 - **Supports:** `CONF-003`, `SPEC-011`
 
 ## 1. Abstract, Scope & Non-Goals
 
-This specification defines the closed `company-card/v1` inventory format, the closed JSON `pulse-sources/v1` manifest format, and the read-only multi-source discovery projection (`haligward-pulse me --local-unsigned --view discovery`) emitting `pulse-view/v2` over explicitly pinned local cards under an admitted read root.
+This specification defines the closed `company-card/v1` inventory format, the closed JSON `pulse-sources/v1` manifest format, and the read-only multi-source discovery projection (`curator-pulse me --local-unsigned --view discovery`) emitting `pulse-view/v2` over explicitly pinned local cards under an admitted read root.
 
 ### Scope
 - Closed `company-card/v1` schema (company root keeper, `parent: null` root termination, local/remote product inventory entries, `parent_alias` edge matching, optional inventory `card.revision` pin).
@@ -1079,7 +1079,7 @@ This specification defines the closed `company-card/v1` inventory format, the cl
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Version-Control & Remote Card Hosting (Out of Scope)** (e.g., Git hosting or remote artifact store): discovery MUST NEVER fetch remote cards, search sibling directories ambiently, or look up Git revisions; remote inventory entries remain opaque (`remote_unavailable`).
 - **External Cryptographic Visibility & Cross-Operator Authorization (Out of Scope)** (`SPEC-019`): discovery uses single-UID local trust only; a complete hierarchy proves NO authentication, appointment authority, or visibility entitlement.
-- **External Messaging Transport & Session Host (Out of Scope)** (e.g., Matrix homeserver or Haligward Sanctuary): discovery performs zero account checks, room operations, or session launches.
+- **External Messaging Transport & Session Host (Out of Scope)** (e.g., Matrix homeserver or Curator Host): discovery performs zero account checks, room operations, or session launches.
 - **V4/V5 Discovery (Out of Scope):** `product-card/v4` and `product-card/v5` refuse `--view discovery` (`unsupported_schema`); discovery operates on `company-card/v1` and `product-card/v3` snapshots.
 
 ## 2. Terminology & Numbered Rule Inventory
@@ -1116,7 +1116,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ### CLI Syntax
 ```text
-haligward-pulse me --local-unsigned --view discovery \
+curator-pulse me --local-unsigned --view discovery \
   --card /admitted/root/product/product-card.yaml --revision sha256:<64HEX> \
   --sources /admitted/root/sources.json --sources-revision sha256:<64HEX> \
   --root /admitted/root --format json
@@ -1174,13 +1174,13 @@ haligward-pulse me --local-unsigned --view discovery \
 
 ### SPEC-011: Caller-Relative One-Card Hierarchy (pulse-view/v3) & External-Parent Boundaries
 
-- **Key:** `SPEC-011` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `9` · **Revision:** `r5` (`rev_h7aj5juf2xppm6epg5dk6qdovm`)
+- **Key:** `SPEC-011` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `9` · **Revision:** `r6` (`rev_k6nmf337zjmiqcqqqvpzjzoywm`)
 - **Grounded On:** `SPEC-008`, `SPEC-010`
 - **Supports:** `CONF-003`, `SPEC-013`
 
 ## 1. Abstract, Scope & Non-Goals
 
-This specification defines the normative contract for the caller-relative one-card hierarchy projection (`haligward-pulse me --local-unsigned --view hierarchy`) over one explicitly pinned `product-card/v3` or `product-card/v4` snapshot, emitting closed `pulse-view/v3` with same-level peers, direct reports, descendants, nearest-first superiors, full qualified MXIDs, and unresolved external-parent boundaries.
+This specification defines the normative contract for the caller-relative one-card hierarchy projection (`curator-pulse me --local-unsigned --view hierarchy`) over one explicitly pinned `product-card/v3` or `product-card/v4` snapshot, emitting closed `pulse-view/v3` with same-level peers, direct reports, descendants, nearest-first superiors, full qualified MXIDs, and unresolved external-parent boundaries.
 
 ### Scope
 - CLI invocation and closed 17-field `pulse-view/v3` output schema derived from a single pinned v3 or v4 product card.
@@ -1226,7 +1226,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ### CLI Syntax
 ```text
-haligward-pulse me --local-unsigned --view hierarchy \
+curator-pulse me --local-unsigned --view hierarchy \
   --card /absolute/clean/product-card.yaml \
   --revision sha256:<64-lowercase-hex> \
   --format json
@@ -1276,7 +1276,7 @@ haligward-pulse me --local-unsigned --view hierarchy \
 
 ### SPEC-012: Optional Paired Room Metadata & Declaration Preservation
 
-- **Key:** `SPEC-012` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `4` · **Revision:** `r5` (`rev_uz4zj7mfq7pfqwcu2yf2detmhm`)
+- **Key:** `SPEC-012` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `4` · **Revision:** `r6` (`rev_t7bwdrdhtrws7c2wegrqmz4uti`)
 - **Grounded On:** `SPEC-004`
 - **Supports:** `CONF-003`, `SPEC-013`
 
@@ -1362,13 +1362,13 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ### SPEC-013: Declared Directed DM Descriptors & Exact Room Routes (pulse-view/v4)
 
-- **Key:** `SPEC-013` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `10` · **Revision:** `r5` (`rev_ky363c7tm2gcyd6gsctnxmfuke`)
+- **Key:** `SPEC-013` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `10` · **Revision:** `r6` (`rev_oprsirxxkmsgiodfew56u7y7ue`)
 - **Grounded On:** `SPEC-011`, `SPEC-012`
 - **Supports:** `CONF-003`
 
 ## 1. Abstract, Scope & Non-Goals
 
-This specification defines the normative contract for the declared routes projection (`haligward-pulse me --local-unsigned --view routes`) over one explicitly pinned `product-card/v3` or `product-card/v4` snapshot, returning closed 19-field `pulse-view/v4`: the complete one-card hierarchy (`SPEC-011`) augmented with declaration-only directed DM descriptors (`dm_routes`, contract `a2a-agent-dm/v1`) and deterministic room routes (`room_routes`).
+This specification defines the normative contract for the declared routes projection (`curator-pulse me --local-unsigned --view routes`) over one explicitly pinned `product-card/v3` or `product-card/v4` snapshot, returning closed 19-field `pulse-view/v4`: the complete one-card hierarchy (`SPEC-011`) augmented with declaration-only directed DM descriptors (`dm_routes`, contract `a2a-agent-dm/v1`) and deterministic room routes (`room_routes`).
 
 ### Scope
 - CLI invocation and closed 19-field `pulse-view/v4` output schema (`pulse-view/v3` fields + `dm_routes` + `room_routes`).
@@ -1425,7 +1425,7 @@ pair_key = hex_lower(SHA256(preimage))
 
 ### CLI Syntax
 ```text
-haligward-pulse me --local-unsigned --view routes \
+curator-pulse me --local-unsigned --view routes \
   --card /absolute/clean/product-card.yaml \
   --revision sha256:<64-lowercase-hex> \
   --format json
@@ -1469,7 +1469,7 @@ All `SPEC-011` refusal codes plus `identity_conflict` (exit `1`) when an eligibl
 
 ### SPEC-014: Canonical Public-Key Descriptors & Key-Purpose Separation
 
-- **Key:** `SPEC-014` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `4` · **Revision:** `r5` (`rev_i2jhe76rqz3uoyjmpbjwtpixl4`)
+- **Key:** `SPEC-014` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `4` · **Revision:** `r6` (`rev_kkstk7akb7qis44mqmpszy6csi`)
 - **Grounded On:** `SPEC-004`
 - **Supports:** `CONF-004`, `SPEC-015`
 
@@ -1484,7 +1484,7 @@ This specification defines the closed `PublicKey` canonical public-key descripto
 - Two-pass typed public-codec privacy scan permitting validated `public_bytes` and `key_id` without relaxing `secret_value_forbidden` anywhere else.
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
-- **External Key Custody, Private Keys & Signing Operations (Out of Scope)** (e.g., hardware KMS, OS Keychain, or SSH/Git key stores): Haligward Pulse validates PUBLIC points only. Canonical point decoding NEVER proves private-key possession, owner identity, chain/revocation freshness, or signing authority.
+- **External Key Custody, Private Keys & Signing Operations (Out of Scope)** (e.g., hardware KMS, OS Keychain, or SSH/Git key stores): Curator Pulse validates PUBLIC points only. Canonical point decoding NEVER proves private-key possession, owner identity, chain/revocation freshness, or signing authority.
 - **External Authenticated Public-Data Intake & Protected Issuer Pinning (Out of Scope)** (e.g., owner grant registry or out-of-band key verification): a card replacement MUST NEVER refresh a protected issuer pin or implicitly select a first/newest/only-active key.
 - **External Blockchain / Relay / Ledger Lookup (Out of Scope)**: no network or chain query occurs; unseen later revocations are strictly `unknown`.
 
@@ -1558,7 +1558,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 - `declared_state_future`: `declared_state_at > evaluation_time`.
 - `public_key_validity`: Invalid `UTCSecond` format/date or `not_before >= not_after`.
 - `evaluation_time`: Missing or invalid evaluation timestamp supplied to validator.
-- *(At the `haligward-pulse` CLI query boundary, all card-level `public_key_*` failures safely collapse to `card_invalid` exit `1` without echoing raw key bytes.)*
+- *(At the `curator-pulse` CLI query boundary, all card-level `public_key_*` failures safely collapse to `card_invalid` exit `1` without echoing raw key bytes.)*
 
 ## 5. Honest Threat Model, Security & Access Control Invariants
 
@@ -1580,13 +1580,13 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ### SPEC-015: Product-Card v5 Human Membership & Declared Governance (pulse-view/v5)
 
-- **Key:** `SPEC-015` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `5` · **Revision:** `r5` (`rev_h2tw5y6ra6ex2fclw7quyrvewu`)
+- **Key:** `SPEC-015` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `5` · **Revision:** `r6` (`rev_qawwgef4bua775tf2cpgm2xxgi`)
 - **Grounded On:** `SPEC-004`, `SPEC-014`
 - **Supports:** `CONF-004`, `SPEC-016`
 
 ## 1. Abstract, Scope & Non-Goals
 
-This specification defines the complete closed `product-card/v5` governance MVP format (adding `principals`, `HumanMember`, `HumanPrincipal`, `Contact`, `Governance`, and separating display `role` titles from mechanical `responsibility` codes) and the explicit read-only governance query (`haligward-pulse me --local-unsigned --view governance`) emitting closed 17-field `pulse-view/v5`.
+This specification defines the complete closed `product-card/v5` governance MVP format (adding `principals`, `HumanMember`, `HumanPrincipal`, `Contact`, `Governance`, and separating display `role` titles from mechanical `responsibility` codes) and the explicit read-only governance query (`curator-pulse me --local-unsigned --view governance`) emitting closed 17-field `pulse-view/v5`.
 
 ### Scope
 - Complete closed `product-card/v5` root and object extensions building on `product-card/v4` (`SPEC-004`) and canonical public keys (`SPEC-014`).
@@ -1597,8 +1597,8 @@ This specification defines the complete closed `product-card/v5` governance MVP 
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Owner Authentication & Protected Issuer Pinning (Out of Scope)**: A `Governance` section declares public owner contacts and keys only; it NEVER authenticates keys, proves private-key possession, grants operational authority, or refreshes a protected issuer pin.
-- **External Human Caller Authentication & Station Registry (Out of Scope)**: Humans are NEVER matched as `haligward-pulse` agent callers; human contacts do not participate in agent name resolution or caller matching.
-- **External Supervised Session Host & Agent Launcher (Out of Scope)** (e.g., Haligward Sanctuary): human members have zero runtime/profile/binding fields and MUST NOT synthesize an agent session.
+- **External Human Caller Authentication & Station Registry (Out of Scope)**: Humans are NEVER matched as `curator-pulse` agent callers; human contacts do not participate in agent name resolution or caller matching.
+- **External Supervised Session Host & Agent Launcher (Out of Scope)** (e.g., Curator Host): human members have zero runtime/profile/binding fields and MUST NOT synthesize an agent session.
 - **Legacy View Isolation:** Default (`v1`), `hierarchy` (`v3`), `routes` (`v4`), and `discovery` (`v2`) views MUST retain their formats and MUST refuse `product-card/v5` (`unsupported_schema`). Existing v3/v4 converter and change-checker (`SPEC-006`, `SPEC-007`) MUST refuse `product-card/v5`.
 
 ## 2. Terminology & Numbered Rule Inventory
@@ -1645,7 +1645,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ### CLI Syntax & Closed `pulse-view/v5` Root (17 Exact Keys)
 ```text
-haligward-pulse me --local-unsigned --view governance \
+curator-pulse me --local-unsigned --view governance \
   --card /absolute/clean/product-card.yaml \
   --revision sha256:<64-lowercase-hex> \
   --format json
@@ -1678,7 +1678,7 @@ haligward-pulse me --local-unsigned --view governance \
 ## 5. Honest Threat Model, Security & Access Control Invariants
 
 - **Title-Privilege Isolation:** Setting a worker's free display `role: "keeper"` MUST NOT grant `keeper` scope, reporting privilege, or governance authority; all authorization checks inspect mechanical `responsibility` ONLY.
-- **Human Caller Impersonation Prevention:** Supplying a human principal's contact localpart in `HALIGWARD_PULSE_AGENT` MUST refuse (`caller_unknown` or never match a human record).
+- **Human Caller Impersonation Prevention:** Supplying a human principal's contact localpart in `CURATOR_PULSE_AGENT` MUST refuse (`caller_unknown` or never match a human record).
 - **Unselected Principal/Key Integrity:** An invalid key, future `declared_state_at`, or forbidden secret on an UNSELECTED principal (not listed in `governance.owners`) MUST still fail whole-card validation (`card_invalid`).
 - **No Authority From Card Edits:** Replacing `product-card.yaml` NEVER updates an operator's protected issuer pin or authorizes a grant signer.
 
@@ -1694,13 +1694,13 @@ haligward-pulse me --local-unsigned --view governance \
 
 ### SPEC-016: Product-Card v5 Self & Bounded Target Environment Projections (pulse-view/v6, v7)
 
-- **Key:** `SPEC-016` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `8` · **Revision:** `r5` (`rev_cuhu5j7dzwnwmfbzzisiwdst7q`)
+- **Key:** `SPEC-016` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `8` · **Revision:** `r6` (`rev_4apqd5b3kkytk2cfbmsuvhaziu`)
 - **Grounded On:** `SPEC-009`, `SPEC-015`
 - **Supports:** `CONF-004`, `REG-001`
 
 ## 1. Abstract, Scope & Non-Goals
 
-This specification defines the normative contract for `haligward-pulse me --local-unsigned --view environment` on `product-card/v5` snapshots (`SPEC-015`): self environment projection (`pulse-view/v6` with `pulse-environment/v1`) and bounded explicit target environment projection via `--member EXACT_ID` (`pulse-view/v7` with `pulse-environment/v2` supporting nullable chat identities for non-chat targets), together with the strict authoring preservation ledger and usable-adoption boundary.
+This specification defines the normative contract for `curator-pulse me --local-unsigned --view environment` on `product-card/v5` snapshots (`SPEC-015`): self environment projection (`pulse-view/v6` with `pulse-environment/v1`) and bounded explicit target environment projection via `--member EXACT_ID` (`pulse-view/v7` with `pulse-environment/v2` supporting nullable chat identities for non-chat targets), together with the strict authoring preservation ledger and usable-adoption boundary.
 
 ### Scope
 - Strict validation of optional closed `pulse` (`pulse-member-environment/v1`) on v5 conversational agents (forbidden on humans and services).
@@ -1710,7 +1710,7 @@ This specification defines the normative contract for `haligward-pulse me --loca
 - Explicit v3-to-v5 lossless authoring ledger rules and separation of staging, canonical replacement, and usable adoption.
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
-- **External Supervised Session Host & Agent Launcher (Out of Scope)** (e.g., Haligward Sanctuary or agent runtime launcher): owns launching the target seat using canonical profile/runtime/working-root selections and proving actual profile/model readback; a `pulse-view/v7` receipt NEVER launches or restarts a session.
+- **External Supervised Session Host & Agent Launcher (Out of Scope)** (e.g., Curator Host or agent runtime launcher): owns launching the target seat using canonical profile/runtime/working-root selections and proving actual profile/model readback; a `pulse-view/v7` receipt NEVER launches or restarts a session.
 - **External Messaging Transport & Account Provisioning (Out of Scope)**: non-chat targets emit `resolved_name: null` and `a2a.agent: null` even when a prospective `domain-star-v1` tuple is declared; prospective tuples create zero accounts.
 - **External Custodian & Canonical Card Swap (Out of Scope)**: staging, canonical card/pin replacement, rollback byte retention, and usable-adoption readback verification are separate custodian operations; card rollback restores bytes/pins only, NOT running sessions.
 
@@ -1764,11 +1764,11 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 ### CLI Syntax
 ```text
 # Self mode -> pulse-view/v6 (pulse-environment/v1)
-haligward-pulse me --local-unsigned --view environment \
+curator-pulse me --local-unsigned --view environment \
   --card /absolute/clean/product-card.yaml --revision sha256:<64HEX> --format json
 
 # Target mode -> pulse-view/v7 (pulse-environment/v2)
-haligward-pulse me --local-unsigned --view environment --member <EXACT_MEMBER_ID> \
+curator-pulse me --local-unsigned --view environment --member <EXACT_MEMBER_ID> \
   --card /absolute/clean/product-card.yaml --revision sha256:<64HEX> --format json
 ```
 
@@ -1800,7 +1800,7 @@ haligward-pulse me --local-unsigned --view environment --member <EXACT_MEMBER_ID
 
 ### SPEC-017: Full DNS & Compact Messaging Naming Contract and Deferred Resolver
 
-- **Key:** `SPEC-017` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `2` · **Revision:** `r5` (`rev_knafiqb575yft2j7ukvdsxbtwa`)
+- **Key:** `SPEC-017` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `2` · **Revision:** `r6` (`rev_5oafvcxb6tkpm4hxropke5kqdq`)
 - **Grounded On:** `SPEC-002`
 - **Supports:** `CONF-005`, `SPEC-018`, `SPEC-020`
 
@@ -1892,7 +1892,7 @@ mxid:      @pulse-core.orch-betelgeuse:primary.example
 
 ### SPEC-018: Deferred Product Host, Public Identity-Key Registry & Cross-Operator Custody
 
-- **Key:** `SPEC-018` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `3` · **Revision:** `r5` (`rev_ilxyqa5aaqb4sq7mr4uvnzeeki`)
+- **Key:** `SPEC-018` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `3` · **Revision:** `r6` (`rev_iijhjnkxb3gx7kmpwv4li42nvi`)
 - **Grounded On:** `SPEC-002`, `SPEC-017`
 - **Supports:** `SPEC-019`
 
@@ -1911,7 +1911,7 @@ This specification defines the deferred architectural proposal for product struc
 - **Implementation Status (`open`):** This is an unimplemented specification proposal (`maturity: prose`). `pulse verify`, `pulse-key-index/v1`, `pulse-operator-keys/v1`, and shared multi-operator trust policy are NOT shipped; shipped `product-card/v4` and `product-card/v5` (`SPEC-015`) readers MUST reject these fields.
 - **External Key-Custody & Hardware/OS Signing Vault (Out of Scope)** (e.g., host-local OS Keychain / hardware KMS): owns non-extractable private keys, signing operations, and schema-2 logical record addressing `(kind, service, purpose, version)` with canonical 91-byte P-256 SPKI DER export and SHA-256 strict low-S signatures. Private keys NEVER leave the operator's host/OS principal, and vault deletion does NOT constitute published revocation.
 - **External Authority, Owner Grant Registry & Endorsement System (Out of Scope)**: owns operator identity admission, signed owner grant certificates, and cross-operator trust policies. Human-signed Git commits establish delivery provenance ONLY, never operational grants.
-- **External Supervised Session Host & Placement Fence (Out of Scope)** (e.g., Haligward Sanctuary): enforces single-active-executor lease epochs; a product card's desired binding cannot prove liveness or prevent duplicate execution.
+- **External Supervised Session Host & Placement Fence (Out of Scope)** (e.g., Curator Host): enforces single-active-executor lease epochs; a product card's desired binding cannot prove liveness or prevent duplicate execution.
 
 ## 2. Terminology & Numbered Rule Inventory
 
@@ -1992,7 +1992,7 @@ stateDiagram-v2
 
 ### SPEC-019: Historical Signed-Caller Successor & Protected Source/Visibility Contract
 
-- **Key:** `SPEC-019` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `7` · **Revision:** `r5` (`rev_aal7k5ydok4zslqjql2cjkwq24`)
+- **Key:** `SPEC-019` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `7` · **Revision:** `r6` (`rev_dnabz6ygomhwndg6ps2ycicwry`)
 - **Grounded On:** `SPEC-008`, `SPEC-018`
 - **Supports:** `REG-001`
 
@@ -2066,13 +2066,13 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 | Non-slug `operator_ref` bijection (`HP-SIGNED-004`) | `open` (`prose`) | Safe publisher slug `operator-a` maps 1-to-1 to preserved `Operator A` without path interpolation; unadmitted/conflicting alias refuses |
 | Historical vs. last-received & withdrawn (`HP-SIGNED-006`) | `open` (`prose`) | Fresh `last-received` yields `qualified-at-evaluation`; `historical` or withdrawn intact source yields `historical-reference` only |
 | Expiry vs. staleness separation (`HP-SIGNED-006`) | `open` (`prose`) | Exclusive `evaluated_at == not_after` refuses even on fresh context; stale context inside validity interval refuses current qualification |
-| Non-interference & discriminator protection (`HP-SIGNED-001`, `HP-SIGNED-003`) | `CONF-003`, `CONF-004` (shipped guard) | Shipped `haligward-pulse` refuses `--caller-binding` / `--visibility-policy` (`usage` exit 2) and retains shipped v5 / v2 contracts |
+| Non-interference & discriminator protection (`HP-SIGNED-001`, `HP-SIGNED-003`) | `CONF-003`, `CONF-004` (shipped guard) | Shipped `curator-pulse` refuses `--caller-binding` / `--visibility-policy` (`usage` exit 2) and retains shipped v5 / v2 contracts |
 
 ---
 
 ### SPEC-020: Deferred Messaging/Launcher Integration & Per-Member Migration Gates
 
-- **Key:** `SPEC-020` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `8` · **Revision:** `r5` (`rev_i24t67ithfxerxb5uu3ok6qlvu`)
+- **Key:** `SPEC-020` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `8` · **Revision:** `r6` (`rev_7kudzkrfadti25nro7pbrqtfom`)
 - **Grounded On:** `SPEC-002`, `SPEC-007`, `SPEC-017`
 - **Supports:** `REG-001`
 
@@ -2081,14 +2081,14 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 This specification defines the abstract external integration contract and per-member seven-stage migration state machine governing live transitions of conversational agents and sessionless services from legacy messaging bindings onto a new messaging domain/connection, while preserving logical member seats, prior work history, single-active-consumer custody, and reversible rollback.
 
 ### Scope
-- Abstract integration interfaces between Haligward Pulse descriptors and two external subsystems (both explicitly **Out of Scope**): the External Messaging Transport / Onboarding Adapter and the External Supervised Session Host / Runtime Launcher.
+- Abstract integration interfaces between Curator Pulse descriptors and two external subsystems (both explicitly **Out of Scope**): the External Messaging Transport / Onboarding Adapter and the External Supervised Session Host / Runtime Launcher.
 - Complete 7-stage per-member migration FSM (`Prepared -> Registered -> Provisioned -> Qualified -> Cut over -> Proven -> Retired from active use`) for both conversational members and sessionless services.
 - Inventory accounting discipline (`migrated`, `planned/parked`, `foreign-adoption-pending`, `blocked`), shared-room federation transition rules, and failure/rollback custody invariants.
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
-- **Implementation & Live Qualification Status (`open`):** External messaging adapter integration and live per-member migration are **not enacted or qualified** by Haligward Pulse (`maturity: prose`). No live registration, room change, credential access, or session start is performed by Pulse.
+- **Implementation & Live Qualification Status (`open`):** External messaging adapter integration and live per-member migration are **not enacted or qualified** by Curator Pulse (`maturity: prose`). No live registration, room change, credential access, or session start is performed by Pulse.
 - **External Messaging Transport & Onboarding Adapter (Out of Scope)** (e.g., Matrix homeserver and A2A messaging CLI/bridge): owns named connection isolation, secure bootstrap registration, room provisioning/JOINs, selector installation, inbox durability, and agent-card publication.
-- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Haligward Sanctuary or agent runtime launcher): owns profile installation/locks, single-active-consumer custody, idle wake, resumed inbox dispatch, and runtime enforcement of `service_session_forbidden`.
+- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Curator Host or agent runtime launcher): owns profile installation/locks, single-active-consumer custody, idle wake, resumed inbox dispatch, and runtime enforcement of `service_session_forbidden`.
 - **External Secret Store & Bootstrap Credential Provisioner (Out of Scope)** (e.g., OS Keychain or hardware KMS): holds registration tokens and messaging bearer tokens; agents MUST NEVER read raw bootstrap token values or substitute human credentials.
 
 ## 2. Terminology & Numbered Rule Inventory
@@ -2170,23 +2170,23 @@ stateDiagram-v2
 
 ### SPEC-021: Skill Distribution, Reproducible Build Attribution & External Scratch Discipline
 
-- **Key:** `SPEC-021` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `7` · **Revision:** `r5` (`rev_slzf5xuefh6r7eux6z7gmrvmce`)
+- **Key:** `SPEC-021` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `7` · **Revision:** `r6` (`rev_udknox3ilkh76s3xq3xv6i2fve`)
 - **Grounded On:** `SPEC-008`
 - **Supports:** `CONF-005`, `REG-001`
 
 ## 1. Abstract, Scope & Non-Goals
 
-This specification defines the normative build provenance, toolchain minimum, dependency pinning, third-party license distribution, external scratch/test-custody discipline, and repository-owned agent skill packaging boundary for Haligward Pulse (`haligward-pulse`).
+This specification defines the normative build provenance, toolchain minimum, dependency pinning, third-party license distribution, external scratch/test-custody discipline, and repository-owned agent skill packaging boundary for Curator Pulse (`curator-pulse`).
 
 ### Scope
-- Canonical CLI build commands (`cmd/haligward-pulse`, compatibility `cmd/pulse`, `cmd/card-v4-validate`, `cmd/card-v4-convert`, `cmd/card-v4-check-change`) with `-trimpath`, `-mod=readonly`, and `GOTOOLCHAIN=local`.
+- Canonical CLI build commands (`cmd/curator-pulse`, compatibility `cmd/pulse`, `cmd/card-v4-validate`, `cmd/card-v4-convert`, `cmd/card-v4-check-change`) with `-trimpath`, `-mod=readonly`, and `GOTOOLCHAIN=local`.
 - Minimum Go toolchain floor (`Go >= 1.25.12`; `Go >= 1.26.5` on the 1.26 branch) enforcing the `os.Root` CVE-2026-39822 repair.
 - Exact-commit executable attribution protocol via `git rev-parse HEAD`, `git status --porcelain`, and `go version -m` (accounting for linked-worktree `golang/go#58218`).
 - Isolated external `0700` `TMPDIR` test custody (outside Git, under nonsymlink root/UID-owned non-group/world-writable ancestors) and `go test -race` + `go vet` qualification lanes.
-- Repository-owned agent skill distribution (`agents/skills/haligward-pulse/SKILL.md` and `references/*.md`) vs. project-local symlinks and separate external profile adoption.
+- Repository-owned agent skill distribution (`agents/skills/curator-pulse/SKILL.md` and `references/*.md`) vs. project-local symlinks and separate external profile adoption.
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
-- **External Agent Profile & Skill Installer (Out of Scope)** (e.g., operator profile manager or session host skill loader): repository-local links (`.codex/skills/haligward-pulse`, `.claude/skills/haligward-pulse`) reference repo documentation ONLY and MUST NOT imply global profile installation, runtime adoption, or execution authorization.
+- **External Agent Profile & Skill Installer (Out of Scope)** (e.g., operator profile manager or session host skill loader): repository-local links (`.codex/skills/curator-pulse`, `.claude/skills/curator-pulse`) reference repo documentation ONLY and MUST NOT imply global profile installation, runtime adoption, or execution authorization.
 - **External CI/Build Fleet & Remote Test Offload Hosts (Out of Scope)**: offloading heavy `-race` suites to a secondary build workstation is an operator workflow bound locally; this spec defines only the platform-neutral toolchain, scratch ancestry, and verification invariants.
 - **Reproducible-Build Bit-for-Bit Equivalence (Out of Scope)**: `go version -m` VCS stamping establishes source-revision attribution ONLY, not bit-for-bit reproducible builds across toolchains or OSes.
 
@@ -2201,8 +2201,8 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 | `HP-BUILD-003` | `decided` | All third-party runtime dependencies MUST be pinned in `go.mod`/`go.sum` (`go.yaml.in/yaml/v3 v3.0.5`, `github.com/decred/dcrd/dcrec/secp256k1/v4 v4.4.1`, `github.com/oasisprotocol/curve25519-voi v0.0.0-20251114093237-2ab5a27a1729`, indirect `golang.org/x/sys v0.47.0`), and binary distributions MUST include `THIRD_PARTY_LICENSES.md`. |
 | `HP-BUILD-004` | `decided` | Qualification MUST run all three lanes (`go test -p 2 -count=1 ./...`, `go test -race -p 2 -count=1 ./...`, and `go vet -p 2 ./...`) using an exclusive `0700` `TMPDIR` external to the Git checkout whose EVERY ancestor directory (up to `/`) is a nonsymlink directory owned by `root` or the invoking UID with `mode & 0o022 == 0`. Readers MUST NOT be weakened to accept shared world-writable `/tmp`. |
 | `HP-BUILD-005` | `decided` | Build outputs, coverage profiles, Go caches (`GOCACHE`, `GOMODCACHE`), and scratch logs MUST remain strictly outside the Git working tree (never committed, and transient build artifacts kept in external scratch directories). |
-| `HP-BUILD-006` | `decided` | The canonical CLI binary MUST be built from `./cmd/haligward-pulse`, while `./cmd/pulse` MUST remain a compatibility entrypoint with identical CLI semantics. The optional v3 integration test lane (`TestV3SuppliedCard`) MUST read `HALIGWARD_PULSE_V3_INTEGRATION_INPUT` (falling back to `CARD_V3_INTEGRATION_INPUT` and optional deprecated aliases) without persisting source data, and MUST report `SKIP` (never `PASS`) when unset. |
-| `HP-BUILD-007` | `decided` | The repository-owned skill package (`agents/skills/haligward-pulse/SKILL.md` and `references/*.md`) MUST remain documentation-only (zero bundled binaries, zero real cards, zero embedded credentials); installing or linking the skill MUST NOT select a real input or authorize a build, write, or query. |
+| `HP-BUILD-006` | `decided` | The canonical CLI binary MUST be built from `./cmd/curator-pulse`, while `./cmd/pulse` MUST remain a compatibility entrypoint with identical CLI semantics. The optional v3 integration test lane (`TestV3SuppliedCard`) MUST read `CURATOR_PULSE_V3_INTEGRATION_INPUT` (falling back to `CARD_V3_INTEGRATION_INPUT` and optional deprecated aliases) without persisting source data, and MUST report `SKIP` (never `PASS`) when unset. |
+| `HP-BUILD-007` | `decided` | The repository-owned skill package (`agents/skills/curator-pulse/SKILL.md` and `references/*.md`) MUST remain documentation-only (zero bundled binaries, zero real cards, zero embedded credentials); installing or linking the skill MUST NOT select a real input or authorize a build, write, or query. |
 | `HP-BUILD-008` | `open` | Full dual-platform qualification requires running ordinary, `-race`, and `go vet` lanes on both macOS arm64 and Linux; live consumer skill adoption remains separate from repository availability. |
 
 ## 3. State Machine, Three-Valued Verdict Semantics & Data Model
@@ -2224,18 +2224,18 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 ### Canonical Build & Verification Command Table
 | Artifact / Lane | Exact Command | Output / Gate |
 | --- | --- | --- |
-| `haligward-pulse` | `GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o "$SCRATCH/bin/haligward-pulse" ./cmd/haligward-pulse` | External scratch binary (`cmd/pulse` compat identical) |
+| `curator-pulse` | `GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o "$SCRATCH/bin/curator-pulse" ./cmd/curator-pulse` | External scratch binary (`cmd/pulse` compat identical) |
 | `card-v4-validate` | `GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o "$SCRATCH/bin/card-v4-validate" ./cmd/card-v4-validate` | External scratch binary |
 | `card-v4-convert` | `GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o "$SCRATCH/bin/card-v4-convert" ./cmd/card-v4-convert` | External scratch binary |
 | `card-v4-check-change` | `GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o "$SCRATCH/bin/card-v4-check-change" ./cmd/card-v4-check-change` | External scratch binary |
-| Provenance Check | `git rev-parse HEAD && git status --porcelain && go version -m "$SCRATCH/bin/haligward-pulse"` | Requires `-trimpath=true`, `vcs.revision==HEAD`, `vcs.modified=false` |
+| Provenance Check | `git rev-parse HEAD && git status --porcelain && go version -m "$SCRATCH/bin/curator-pulse"` | Requires `-trimpath=true`, `vcs.revision==HEAD`, `vcs.modified=false` |
 | Ordinary Test Lane | `TMPDIR="$PRIVATE_0700_TMP" go test -p 2 -count=1 ./...` | All packages green (`0` fails; unselected external lane `SKIP`) |
 | Race Test Lane | `TMPDIR="$PRIVATE_0700_TMP" go test -race -p 2 -count=1 ./...` | `0` data races across all packages |
 | Static Vet Lane | `TMPDIR="$PRIVATE_0700_TMP" go vet -p 2 ./...` | `0` diagnostics |
 | Coverage Lane | `TMPDIR="$PRIVATE_0700_TMP" go test -coverprofile="$SCRATCH/coverage.out" ./...` | External coverage profile only |
 | Git Hygiene | `git diff --check && git verify-commit HEAD` | Clean whitespace + verified SSH commit signature |
 
-### Repository Skill Package Inventory (`agents/skills/haligward-pulse/`)
+### Repository Skill Package Inventory (`agents/skills/curator-pulse/`)
 - `SKILL.md`: Top-level read-only usage guide, explicit input boundaries, trust limits, and nearby refusals.
 - `references/build-and-tools.md`, `query-contract.md`, `validator.md`, `converter.md`, `change-check.md`, `governance.md`, `environment-v5.md`, `naming.md`.
 
@@ -2252,21 +2252,21 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 | --- | --- | --- | --- |
 | Toolchain floor & pinned dependencies (`HP-BUILD-001`, `HP-BUILD-003`) | `CONF-005` | `go.mod`, `go.sum`, `THIRD_PARTY_LICENSES.md`, `internal/cardv4/effects_test.go` | Unadmitted dependencies fail static scan; Go `< 1.25.12` refused by `GOTOOLCHAIN=local` |
 | Build provenance & external scratch (`HP-BUILD-002`, `HP-BUILD-004`, `HP-BUILD-005`) | `CONF-005` | `TMPDIR="$PRIVATE_0700_TMP" go test -race -count=1 ./...` + `go version -m` | `-race` and `go vet` green under private `0700` ancestry; zero untracked build files in Git |
-| CLI compat & skill integrity (`HP-BUILD-006`, `HP-BUILD-007`) | `CONF-003`, `CONF-005` | `cmd/haligward-pulse/main_test.go`, `internal/cardtest/capture_test.go` | `cmd/haligward-pulse` & `cmd/pulse` identical; skill docs contain zero real cards/credentials |
+| CLI compat & skill integrity (`HP-BUILD-006`, `HP-BUILD-007`) | `CONF-003`, `CONF-005` | `cmd/curator-pulse/main_test.go`, `internal/cardtest/capture_test.go` | `cmd/curator-pulse` & `cmd/pulse` identical; skill docs contain zero real cards/credentials |
 
 ---
 
-## 5. SSOT Registries & Schemas
+## 7. SSOT Registries & Schemas
 
 ### REG-001: Closed Rule Registry, Open Inputs & Implementation/Adoption Boundary Register
 
-- **Key:** `REG-001` · **Type:** `registry` · **State:** `accepted` · **Support:** `supported` · **Depth:** `9` · **Revision:** `r5` (`rev_6a4lrrvn3ki2wdgeewaybnl3oy`)
+- **Key:** `REG-001` · **Type:** `registry` · **State:** `accepted` · **Support:** `supported` · **Depth:** `9` · **Revision:** `r6` (`rev_radszpcfaknqpn7crhw77vshfy`)
 - **Grounded On:** `SPEC-016`, `SPEC-019`, `SPEC-020`, `SPEC-021`
 - **Supports:** `CONF-005`
 
 ## 1. Abstract, Scope & Non-Goals
 
-This closed registry (`REG-001`) provides the single source of truth (SSOT) enumerating ALL normative Haligward Pulse schema discriminators, CLI exit codes, deterministic refusal codes across all packages (`internal/cardv4`, `internal/cardpublish`, `internal/pulse`, `cmd/*`), and the maintained register of open external inputs and honest implementation-vs-adoption boundaries.
+This closed registry (`REG-001`) provides the single source of truth (SSOT) enumerating ALL normative Curator Pulse schema discriminators, CLI exit codes, deterministic refusal codes across all packages (`internal/cardv4`, `internal/cardpublish`, `internal/pulse`, `cmd/*`), and the maintained register of open external inputs and honest implementation-vs-adoption boundaries.
 
 ### Scope
 - Closed registry of all shipped and deferred `schema` discriminators across card formats, manifests, extensions, descriptors, and query views.
@@ -2275,7 +2275,7 @@ This closed registry (`REG-001`) provides the single source of truth (SSOT) enum
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **Not an Operational Grant:** Listing an identifier, schema version, or open external dependency in this registry MUST NOT be interpreted as implementing, activating, or authorizing any deferred or external capability.
-- **External Subsystems (All Out of Scope):** External Messaging Transport & Account Registry, External Supervised Session Host & Agent Launcher, External Key Custody & Secret Store, External Authority/Grant/Namespace Allocator, and External VCS/Snapshot Custodian remain strictly outside Haligward Pulse.
+- **External Subsystems (All Out of Scope):** External Messaging Transport & Account Registry, External Supervised Session Host & Agent Launcher, External Key Custody & Secret Store, External Authority/Grant/Namespace Allocator, and External VCS/Snapshot Custodian remain strictly outside Curator Pulse.
 
 ## 2. Terminology & Numbered Rule Inventory
 
@@ -2283,14 +2283,14 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 | Rule ID | State | Normative Requirement |
 | --- | --- | --- |
-| `HP-REG-001` | `decided` | Every shipped Haligward Pulse tool MUST recognize ONLY the schema discriminators explicitly marked `shipped` for its selected mode in Section 4 and MUST fail closed (`unsupported_schema` or `not-a-product-card/v3-document`) on any unrecognized or `deferred` discriminator. |
-| `HP-REG-002` | `decided` | Every refusal emitted by a Haligward Pulse binary MUST use a closed implementation-owned rule identifier from Section 4, accompanied ONLY by a safe indexed location (`$` or JSONPath-style index) and empty stdout (except transport `output_write`). |
+| `HP-REG-001` | `decided` | Every shipped Curator Pulse tool MUST recognize ONLY the schema discriminators explicitly marked `shipped` for its selected mode in Section 4 and MUST fail closed (`unsupported_schema` or `not-a-product-card/v3-document`) on any unrecognized or `deferred` discriminator. |
+| `HP-REG-002` | `decided` | Every refusal emitted by a Curator Pulse binary MUST use a closed implementation-owned rule identifier from Section 4, accompanied ONLY by a safe indexed location (`$` or JSONPath-style index) and empty stdout (except transport `output_write`). |
 | `HP-REG-003` | `decided` | Every open external dependency in Section 4 (`state: open`) MUST remain explicitly fail-closed until its complete wire contract, trust anchor, and operational custody are independently admitted; fixture passes MUST NEVER be reported as live operator adoption or dual-implementation proof. |
 
 ## 3. State Machine, Three-Valued Verdict Semantics & Data Model
 
 ### Implementation vs. Adoption Maturity Separation
-Every capability in Haligward Pulse tracks FOUR independent gates that MUST NEVER be collapsed:
+Every capability in Curator Pulse tracks FOUR independent gates that MUST NEVER be collapsed:
 1. **Specification Accepted (`prose`):** Clean-room RFC 2119 + 8174 contract accepted on the knowledge DAG.
 2. **Code Implemented & Vector-Verified (`vectors`):** Production Go implementation passes all positive, intended-negative, and no-effect controls under `-race` and `go vet` (`CONF-001`–`CONF-005`).
 3. **Dual-Implementation Cross-Verified (`dual-impl`):** Independent second stack passes the same conformance corpus (currently `0` specs at `dual-impl`).
@@ -2309,11 +2309,11 @@ Every capability in Haligward Pulse tracks FOUR independent gates that MUST NEVE
 ### Closed Schema Discriminator Registry
 | Discriminator | Status | Governing SPEC | Consumers / Notes |
 | --- | --- | --- | --- |
-| `product-card/v3` | `shipped` | `SPEC-003`, `SPEC-012` | `card-v4-validate --version 3`, `card-v4-convert` source, `haligward-pulse` (`default`, `environment`, `discovery`, `hierarchy`, `routes`, `governance`) |
-| `product-card/v4` | `shipped` | `SPEC-004`, `SPEC-005`, `SPEC-006`, `SPEC-007`, `SPEC-012` | `card-v4-validate`, `card-v4-convert` output, `card-v4-check-change`, `haligward-pulse` (`default`, `hierarchy`, `routes`, `governance`) |
-| `product-card/v5` | `shipped` | `SPEC-014`, `SPEC-015`, `SPEC-016` | `haligward-pulse` (`governance`, `environment` self & `--member`). Supersedes tentative `SPEC-019` allocation. |
-| `company-card/v1` | `shipped` | `SPEC-010`, `SPEC-009` | `haligward-pulse` (`environment`, `discovery`) |
-| `pulse-sources/v1` | `shipped` | `SPEC-010` | JSON manifest for `haligward-pulse --view discovery` |
+| `product-card/v3` | `shipped` | `SPEC-003`, `SPEC-012` | `card-v4-validate --version 3`, `card-v4-convert` source, `curator-pulse` (`default`, `environment`, `discovery`, `hierarchy`, `routes`, `governance`) |
+| `product-card/v4` | `shipped` | `SPEC-004`, `SPEC-005`, `SPEC-006`, `SPEC-007`, `SPEC-012` | `card-v4-validate`, `card-v4-convert` output, `card-v4-check-change`, `curator-pulse` (`default`, `hierarchy`, `routes`, `governance`) |
+| `product-card/v5` | `shipped` | `SPEC-014`, `SPEC-015`, `SPEC-016` | `curator-pulse` (`governance`, `environment` self & `--member`). Supersedes tentative `SPEC-019` allocation. |
+| `company-card/v1` | `shipped` | `SPEC-010`, `SPEC-009` | `curator-pulse` (`environment`, `discovery`) |
+| `pulse-sources/v1` | `shipped` | `SPEC-010` | JSON manifest for `curator-pulse --view discovery` |
 | `pulse-member-environment/v1` | `shipped` | `SPEC-009`, `SPEC-016` | Optional closed member `pulse` extension (v3, company-v1, v5 conversational agents) |
 | `pulse-view/v1` | `shipped` | `SPEC-008` | Default self-only query output (v3, v4) |
 | `pulse-view/v2` | `shipped` | `SPEC-009`, `SPEC-010` | Legacy self `environment` (v3, company-v1) & multi-card `discovery` output |
@@ -2365,17 +2365,17 @@ Every capability in Haligward Pulse tracks FOUR independent gates that MUST NEVE
 | --- | --- | --- |
 | V3/V4 schema & refusal codes | `CONF-001` | `TMPDIR="$PRIVATE_0700_TMP" go test -race -count=1 ./internal/cardv4 ./cmd/card-v4-validate` |
 | Conversion, atomic publication & change-check codes | `CONF-002` | `TMPDIR="$PRIVATE_0700_TMP" go test -race -count=1 ./internal/cardpublish ./cmd/card-v4-convert ./cmd/card-v4-check-change` |
-| Pulse query, discovery, hierarchy & routes codes | `CONF-003` | `TMPDIR="$PRIVATE_0700_TMP" go test -race -count=1 ./internal/pulse ./cmd/haligward-pulse` |
+| Pulse query, discovery, hierarchy & routes codes | `CONF-003` | `TMPDIR="$PRIVATE_0700_TMP" go test -race -count=1 ./internal/pulse ./cmd/curator-pulse` |
 | V5 public keys, governance & bounded environment codes | `CONF-004` | `TMPDIR="$PRIVATE_0700_TMP" go test -race -count=1 ./internal/cardv4 ./internal/pulse -run "TestV5|TestGovernance|TestEnvironmentV5"` |
 | Naming vectors, static import admission & build discipline | `CONF-005` | `TMPDIR="$PRIVATE_0700_TMP" go test -race -count=1 ./... && go vet -p 2 ./...` |
 
 ---
 
-## 7. Executable Conformance Suites
+## 9. Executable Conformance Suites
 
 ### CONF-001: V3/V4 Product-Card Conformance Corpus & Refusal Oracles
 
-- **Key:** `CONF-001` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Depth:** `4` · **Revision:** `r5` (`rev_ehsghf2eeamif7zokswa4syqhy`)
+- **Key:** `CONF-001` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Depth:** `4` · **Revision:** `r6` (`rev_vrna6cpkbiyymn6g2sr34v35py`)
 - **Grounded On:** `SPEC-003`, `SPEC-004`
 - **Supports:** `SPEC-005`
 
@@ -2424,7 +2424,7 @@ Each oracle entry is a closed JSON object:
 ### Verdict Semantics
 - `Admit`: Runner executes all selected vectors with exact `(result, rule, location, exit)` match, zero unexpected file writes, and zero data races.
 - `Refuse`: Any mismatched rule, mismatched location, mismatched exit code, non-empty refusal stdout, or unintended mutation fails the conformance suite.
-- `Close`: Unselected optional external integration lanes (e.g., unset `HALIGWARD_PULSE_V3_INTEGRATION_INPUT`) MUST report explicitly as `SKIP`, NEVER `PASS`.
+- `Close`: Unselected optional external integration lanes (e.g., unset `CURATOR_PULSE_V3_INTEGRATION_INPUT`) MUST report explicitly as `SKIP`, NEVER `PASS`.
 
 ## 4. Wire / CLI / Config / Registry Contract
 
@@ -2467,7 +2467,7 @@ TMPDIR="$PRIVATE_0700_TMP" go vet -p 2 ./internal/cardv4 ./cmd/card-v4-validate
 
 ### CONF-002: Conversion, Atomic Publication & Pilot Change-Check Conformance Suite
 
-- **Key:** `CONF-002` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Depth:** `8` · **Revision:** `r3` (`rev_5ey6iniaczxgr46zdw7hnvgldy`)
+- **Key:** `CONF-002` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Depth:** `8` · **Revision:** `r4` (`rev_rp34kchaomu46nkm2p5entajry`)
 - **Grounded On:** `SPEC-006`, `SPEC-007`
 
 ## 1. Abstract, Scope & Non-Goals
@@ -2532,16 +2532,16 @@ TMPDIR="$PRIVATE_0700_TMP" go test -race -p 2 -count=1 \
 
 ### CONF-003: Pulse Local Query, Environment, Discovery, Hierarchy & Routes Conformance Suite
 
-- **Key:** `CONF-003` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Depth:** `11` · **Revision:** `r3` (`rev_74okc5xi4hoiyzlmejssn5fofu`)
+- **Key:** `CONF-003` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Depth:** `11` · **Revision:** `r4` (`rev_vyfbxxvyvtiaequyyrsyibzvpa`)
 - **Grounded On:** `SPEC-008`, `SPEC-009`, `SPEC-010`, `SPEC-011`, `SPEC-012`, `SPEC-013`
 
 ## 1. Abstract, Scope & Non-Goals
 
-This executable conformance vector suite (`CONF-003`) verifies all shipped v1–v4 read-only `haligward-pulse` (compatibility `pulse`) query projections: local unsigned self query (`SPEC-008`), legacy declared self environment (`SPEC-009`), company inventory and multi-source discovery (`SPEC-010`), one-card hierarchy (`SPEC-011`), paired room metadata projection (`SPEC-012`), and declared DM and room routes (`SPEC-013`).
+This executable conformance vector suite (`CONF-003`) verifies all shipped v1–v4 read-only `curator-pulse` (compatibility `pulse`) query projections: local unsigned self query (`SPEC-008`), legacy declared self environment (`SPEC-009`), company inventory and multi-source discovery (`SPEC-010`), one-card hierarchy (`SPEC-011`), paired room metadata projection (`SPEC-012`), and declared DM and room routes (`SPEC-013`).
 
 ### Conformance Metadata
-- **Vector Paths (`vector_path`):** `internal/pulse/testdata/discovery-base-v2.json`, `internal/pulse/testdata/legacy-v3-environment.json`, `internal/pulse/testdata/legacy-company-environment.json`, `internal/pulse/testdata/before-routes-v3-self.json`, `internal/pulse/testdata/before-routes-v4-self.json`, `internal/pulse/testdata/before-routes-v3-hierarchy.json`, `internal/pulse/testdata/before-routes-v4-hierarchy.json`, `internal/pulse/pulse_test.go`, `internal/pulse/env_test.go`, `internal/pulse/environment_test.go`, `internal/pulse/discovery_test.go`, `internal/pulse/discovery_input_test.go`, `internal/pulse/hierarchy_test.go`, `internal/pulse/routes_test.go`, `internal/pulse/root_trust_test.go`, `internal/pulse/reporting_precedence_test.go`, `internal/pulse/federation_test.go`, `internal/pulse/v4_test.go`, `cmd/haligward-pulse/main_test.go`
-- **Primary Runner Tool (`runner_tool`):** `TOOL-005` (`go test -race -count=1 ./internal/pulse ./cmd/haligward-pulse`) and `TOOL-001` (`haligward-pulse`)
+- **Vector Paths (`vector_path`):** `internal/pulse/testdata/discovery-base-v2.json`, `internal/pulse/testdata/legacy-v3-environment.json`, `internal/pulse/testdata/legacy-company-environment.json`, `internal/pulse/testdata/before-routes-v3-self.json`, `internal/pulse/testdata/before-routes-v4-self.json`, `internal/pulse/testdata/before-routes-v3-hierarchy.json`, `internal/pulse/testdata/before-routes-v4-hierarchy.json`, `internal/pulse/pulse_test.go`, `internal/pulse/env_test.go`, `internal/pulse/environment_test.go`, `internal/pulse/discovery_test.go`, `internal/pulse/discovery_input_test.go`, `internal/pulse/hierarchy_test.go`, `internal/pulse/routes_test.go`, `internal/pulse/root_trust_test.go`, `internal/pulse/reporting_precedence_test.go`, `internal/pulse/federation_test.go`, `internal/pulse/v4_test.go`, `cmd/curator-pulse/main_test.go`
+- **Primary Runner Tool (`runner_tool`):** `TOOL-005` (`go test -race -count=1 ./internal/pulse ./cmd/curator-pulse`) and `TOOL-001` (`curator-pulse`)
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Cryptographic Caller Attestation & Messaging Delivery (Out of Scope)** (`SPEC-019`, `SPEC-020`): `CONF-003` verifies single-UID local-unsigned query behavior and refusal of unsupported signed-caller flags; it does NOT qualify cryptographic caller verification, shared-display clients, or Matrix room JOINs.
@@ -2553,7 +2553,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 | Rule ID | State | Normative Requirement |
 | --- | --- | --- |
 | `HP-CONF3-001` | `decided` | Trust-boundary tests MUST verify `uid != euid`, nonsymlink ancestry, root/UID directory ownership, `mode & 0o022 == 0` write restrictions, regular-file checks (refusing symlinks/FIFOs/dirs), `1 MiB` byte limit, and exact `sha256:` content pinning (`input_trust`, `input_path`, `input_limit`, `source_digest`). |
-| `HP-CONF3-002` | `decided` | Caller-context tests MUST verify `HALIGWARD_PULSE_AGENT` -> compat aliases -> `A2A_AGENT` precedence, exact bare-localpart matching, cross-homeserver `caller_ambiguous` refusal, `caller_unknown`, and refusal of unsupported signed/policy selectors (`usage` exit `2`). |
+| `HP-CONF3-002` | `decided` | Caller-context tests MUST verify `CURATOR_PULSE_AGENT` -> compat aliases -> `A2A_AGENT` precedence, exact bare-localpart matching, cross-homeserver `caller_ambiguous` refusal, `caller_unknown`, and refusal of unsupported signed/policy selectors (`usage` exit `2`). |
 | `HP-CONF3-003` | `decided` | Discovery and hierarchy tests MUST verify `company-card/v1` + `pulse-sources/v1` composition, read-root confinement, 32-card/16-MiB/10,000-member/64-hop budgets, `relation_conflict` precedence over `input_limit`, external keeper alias preservation, and 7-field summary minimization. |
 | `HP-CONF3-004` | `decided` | Routes tests MUST verify closed 19-field `pulse-view/v4`, exact `a2a-agent-dm/v1` symmetric `pair_key` invariance, reason precedence (`non_chat` > `caller_class_unsupported` > `target_class_unsupported`), outgoing MXID `identity_conflict`, paired `RoomDeclaration` replacement, bytewise null-first sorting, and exact 8-field deduplication. |
 
@@ -2566,14 +2566,14 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 ## 4. Wire / CLI / Config / Registry Contract
 
 ```text
-TMPDIR="$PRIVATE_0700_TMP" go test -race -p 2 -count=1 ./internal/pulse ./cmd/haligward-pulse
-TMPDIR="$PRIVATE_0700_TMP" go vet -p 2 ./internal/pulse ./cmd/haligward-pulse
+TMPDIR="$PRIVATE_0700_TMP" go test -race -p 2 -count=1 ./internal/pulse ./cmd/curator-pulse
+TMPDIR="$PRIVATE_0700_TMP" go vet -p 2 ./internal/pulse ./cmd/curator-pulse
 ```
 
 ### Executable Suite Matrix
 | Test Suite | Governing SPEC | Key Assertions |
 | --- | --- | --- |
-| `cmd/haligward-pulse/main_test.go`, `internal/pulse/env_test.go`, `pulse_test.go`, `v4_test.go` | `SPEC-008` | `pulse-view/v1` v3/v4 self-only, env fallback precedence, CLI exit `0`/`1`/`2`, hidden-data invariance |
+| `cmd/curator-pulse/main_test.go`, `internal/pulse/env_test.go`, `pulse_test.go`, `v4_test.go` | `SPEC-008` | `pulse-view/v1` v3/v4 self-only, env fallback precedence, CLI exit `0`/`1`/`2`, hidden-data invariance |
 | `internal/pulse/root_trust_test.go` | `SPEC-008`, `SPEC-010` | Ancestor symlink/owner/mode/UID trust refusals (`input_trust`) |
 | `internal/pulse/environment_test.go` | `SPEC-009` | `pulse-view/v2` + `pulse-environment/v1` complete/incomplete states, `working_root` precedence, `environment_invalid` |
 | `internal/pulse/discovery_test.go`, `discovery_input_test.go`, `reporting_precedence_test.go` | `SPEC-010` | `company-card/v1`, `pulse-sources/v1`, boundaries, `remote_source_unsupported`, `relation_conflict` > `input_limit` |
@@ -2589,14 +2589,14 @@ TMPDIR="$PRIVATE_0700_TMP" go vet -p 2 ./internal/pulse ./cmd/haligward-pulse
 
 | Gate | Tooling | Expected Verdict |
 | --- | --- | --- |
-| Full `internal/pulse` & `cmd/haligward-pulse` `-race` suite | `TOOL-005`, `TOOL-001` | PASS (`0` fails, `0` races, `0` vet warnings) |
+| Full `internal/pulse` & `cmd/curator-pulse` `-race` suite | `TOOL-005`, `TOOL-001` | PASS (`0` fails, `0` races, `0` vet warnings) |
 | Golden JSON baseline checks (`internal/pulse/testdata/*.json`) | `TOOL-005` | Byte-for-byte / exact closed-object schema equality |
 
 ---
 
 ### CONF-004: Product-Card v5 Public Keys, Governance & Bounded Environment Conformance Suite
 
-- **Key:** `CONF-004` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Depth:** `9` · **Revision:** `r3` (`rev_lvrcdb52yxghydd4dhgksf256i`)
+- **Key:** `CONF-004` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Depth:** `9` · **Revision:** `r4` (`rev_5yojqbmcsgsh36xhrkxqyrah2u`)
 - **Grounded On:** `SPEC-014`, `SPEC-015`, `SPEC-016`
 
 ## 1. Abstract, Scope & Non-Goals
@@ -2605,7 +2605,7 @@ This executable conformance vector suite (`CONF-004`) verifies `product-card/v5`
 
 ### Conformance Metadata
 - **Vector Paths (`vector_path`):** `docs/fixtures/v5/governance-v5.json`, `docs/fixtures/v5/environment-authored-v5.json`, `docs/fixtures/v5/environment-source-v3.json`, `docs/fixtures/v5/environment-preservation-ledger.json`, `docs/fixtures/identity-keys/fixture-key.json`, `internal/cardv4/v5_test.go`, `internal/cardv4/environment_test.go`, `internal/pulse/governance_test.go`, `internal/pulse/environment_v5_test.go`, `internal/pulse/environment_effect_test.go`, `internal/pulse/environment_preservation_test.go`, `internal/pulse/environment_receipt_test.go`
-- **Primary Runner Tool (`runner_tool`):** `TOOL-005` (`go test -race -count=1 ./internal/cardv4 ./internal/pulse`), `TOOL-001` (`haligward-pulse`), `TOOL-002` (`card-v4-validate`)
+- **Primary Runner Tool (`runner_tool`):** `TOOL-005` (`go test -race -count=1 ./internal/cardv4 ./internal/pulse`), `TOOL-001` (`curator-pulse`), `TOOL-002` (`card-v4-validate`)
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Owner Signing, Protected Issuer Pinning & Live Manager Launch (Out of Scope)**: Passing `CONF-004` proves canonical point decoding (`Ed25519`, `P-256`, `BIP-340`), closed schema validation, bounded target authorization, and lossless ledger preservation ONLY; it does NOT verify private-key possession, revocation feeds, or live external session launch readback.
@@ -2657,7 +2657,7 @@ TMPDIR="$PRIVATE_0700_TMP" go test -race -p 2 -count=1 ./internal/pulse -run "Te
 
 ### CONF-005: Naming Vectors, Static Capability Admission & Build-Qualification Conformance Suite
 
-- **Key:** `CONF-005` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Depth:** `10` · **Revision:** `r3` (`rev_fxcdyuo2jjy3qcwz5agodheq5u`)
+- **Key:** `CONF-005` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Depth:** `10` · **Revision:** `r4` (`rev_r6ndzztbidwnzshmty45ptkaui`)
 - **Grounded On:** `REG-001`, `SPEC-017`, `SPEC-021`
 
 ## 1. Abstract, Scope & Non-Goals
@@ -2687,7 +2687,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 - `Admit`: Static AST scans, capture helpers, registration boundary controls, full `-race` + `go vet` lanes, and clean-tree `go version -m` attribution all pass with zero defects.
 - `Refuse`: Any forbidden production import, unadmitted dependency, failed known-violation plant control, data race, vet diagnostic, dirty build stamp, or shared writable `TMPDIR` fails qualification.
-- `Close`: Unselected external v3 integration lane (`HALIGWARD_PULSE_V3_INTEGRATION_INPUT` unset -> `SKIP`), unimplemented `project-star-v1` resolver vectors, and Linux dual-platform qualification remain explicitly marked non-claimed.
+- `Close`: Unselected external v3 integration lane (`CURATOR_PULSE_V3_INTEGRATION_INPUT` unset -> `SKIP`), unimplemented `project-star-v1` resolver vectors, and Linux dual-platform qualification remain explicitly marked non-claimed.
 
 ## 4. Wire / CLI / Config / Registry Contract
 

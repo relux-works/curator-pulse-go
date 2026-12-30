@@ -1,8 +1,8 @@
 # SPEC-004: Closed product-card/v4 Format & Admission Premises
 
-<!-- axiloom-spec-sync: key=SPEC-004 type=spec state=accepted rev_no=5 rev_id=rev_qo7oupeecjrxuxp2ohcq3a57ju -->
+<!-- axiloom-spec-sync: key=SPEC-004 type=spec state=accepted rev_no=6 rev_id=rev_cnmk3vzk5lwadba5btuquznxiu -->
 
-> **Key:** `SPEC-004` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_qo7oupeecjrxuxp2ohcq3a57ju`)
+> **Key:** `SPEC-004` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_cnmk3vzk5lwadba5btuquznxiu`)
 > **Grounded On:** [SPEC-003](./SPEC-003.md)
 > **Supports:** [CONF-001](./CONF-001.md), [SPEC-005](./SPEC-005.md), [SPEC-012](./SPEC-012.md), [SPEC-014](./SPEC-014.md), [SPEC-015](./SPEC-015.md)
 
@@ -18,7 +18,7 @@ This specification defines the complete, closed `product-card/v4` document forma
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Messaging Transport & Account Provisioning (Out of Scope)** (e.g., Matrix homeserver or A2A messaging bridge): owns account creation, MXID allocation, room JOINs, power levels, and message routing. A valid `product-card/v4` authorizes ZERO registrations or room operations.
-- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Haligward Sanctuary or agent runtime launcher): owns session startup, profile installation, and enforcement of runtime `service_session_forbidden`.
+- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Curator Host or agent runtime launcher): owns session startup, profile installation, and enforcement of runtime `service_session_forbidden`.
 - **External Reservation & Source Custody Store (Out of Scope)** (e.g., VCS host or atomic namespace allocator): supplies independently admitted `LegacySource` bytes and `reviewed_reservation_premises`; `product-card/v4` readers MUST NOT fetch missing sources or allocate reservations.
 - **External Key Custody & Secret Store (Out of Scope)** (e.g., hardware KMS or OS Keychain): credentials and private handles are strictly forbidden inside `product-card/v4`.
 

@@ -1,13 +1,13 @@
-# AXIOM-001: Haligward Pulse — Desired Facts, Stable Seats & Explicit Authority Boundaries
+# AXIOM-001: Curator Pulse — Desired Facts, Stable Seats & Explicit Authority Boundaries
 
-<!-- axiloom-spec-sync: key=AXIOM-001 type=axiom state=accepted rev_no=3 rev_id=rev_242mwsvvj5zbkknackwp4x4mxq -->
+<!-- axiloom-spec-sync: key=AXIOM-001 type=axiom state=accepted rev_no=4 rev_id=rev_tm44lnkqc2fc6y5kztgje6tvvm -->
 
-> **Key:** `AXIOM-001` · **Type:** `axiom` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r3` (`rev_242mwsvvj5zbkknackwp4x4mxq`)
+> **Key:** `AXIOM-001` · **Type:** `axiom` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r4` (`rev_tm44lnkqc2fc6y5kztgje6tvvm`)
 > **Supports:** [SPEC-002](./SPEC-002.md)
 
 ## 1. Abstract, Scope & Non-Goals
 
-Haligward Pulse defines the authoritative declarative contract for desired product team topologies, stable logical member seats, bounded read-only projections, lossless card conversion, and deterministic validation.
+Curator Pulse defines the authoritative declarative contract for desired product team topologies, stable logical member seats, bounded read-only projections, lossless card conversion, and deterministic validation.
 
 ### Scope
 - Declarative product-card formats (`product-card/v3`, `product-card/v4`, `product-card/v5`) and company inventory format (`company-card/v1`).
@@ -15,10 +15,10 @@ Haligward Pulse defines the authoritative declarative contract for desired produ
 - Separation of desired declarations, observed runtime facts, cryptographic public descriptors, and operational authority.
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
-All operational side-effect systems referenced by card declarations are strictly **out of scope** for Haligward Pulse and interact only through abstract, explicitly versioned data contracts:
+All operational side-effect systems referenced by card declarations are strictly **out of scope** for Curator Pulse and interact only through abstract, explicitly versioned data contracts:
 - **External Messaging Transport & Account Registry (Out of Scope)** (e.g., Matrix homeserver or A2A messaging bridge): owns account registration, room creation, alias resolution, membership, power levels, JOINs, and message delivery. A card declaration MUST NOT be treated as proof of account existence, room membership, or transport readiness.
-- **External Supervised Session Host & Agent Launcher (Out of Scope)** (e.g., Haligward Sanctuary or agent runtime launcher): owns process lifecycles, session continuation, model execution, idle wakes, hook dispatch, and single-active-consumer custody. A card or Pulse query MUST NOT launch, restart, or mutate any session.
-- **External Key Custody & Secret Store (Out of Scope)** (e.g., hardware KMS or OS Keychain): owns private keys, signing operations, bearer tokens, and bootstrap credentials. Haligward Pulse MUST NOT read, store, export, or transmit private key material or credentials.
+- **External Supervised Session Host & Agent Launcher (Out of Scope)** (e.g., Curator Host or agent runtime launcher): owns process lifecycles, session continuation, model execution, idle wakes, hook dispatch, and single-active-consumer custody. A card or Pulse query MUST NOT launch, restart, or mutate any session.
+- **External Key Custody & Secret Store (Out of Scope)** (e.g., hardware KMS or OS Keychain): owns private keys, signing operations, bearer tokens, and bootstrap credentials. Curator Pulse MUST NOT read, store, export, or transmit private key material or credentials.
 - **External Authority, Grant & Namespace Allocator (Out of Scope)** (e.g., cryptographic grant registry or zone CAS allocator): owns cryptographic caller endorsement, owner grant issuance, and atomic namespace reservations.
 - **External Version-Control & Source Custody System (Out of Scope)** (e.g., Git hosting or snapshot custodian): owns commit signing, canonical branch custody, and snapshot distribution.
 
@@ -37,7 +37,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ## 3. State Machine, Three-Valued Verdict Semantics & Data Model
 
-All Haligward Pulse evaluation pipelines operate under deterministic three-valued verdict semantics:
+All Curator Pulse evaluation pipelines operate under deterministic three-valued verdict semantics:
 
 | Verdict | Semantics | Output Contract | Side Effects |
 | --- | --- | --- | --- |
@@ -57,13 +57,13 @@ No specification or fixture pass MAY claim a higher maturity tier than its execu
 ## 4. Wire / CLI / Config / Registry Contract
 
 - **Closed Schemas:** All v4, v5, company-v1, manifest, and query-view objects are strictly closed; unknown fields, duplicate keys, null values (except explicitly enumerated nullable output/document slots), YAML tags/aliases/merges (in v4/v5), and extra YAML documents MUST refuse.
-- **Explicit Selectors:** All CLI entrypoints (`haligward-pulse`, compatibility `pulse`, `card-v4-validate`, `card-v4-convert`, `card-v4-check-change`) MUST require explicit flags for mode, paths, and exact `sha256:` byte pins where applicable. Missing selectors MUST refuse with exit `2` before opening any input file.
+- **Explicit Selectors:** All CLI entrypoints (`curator-pulse`, compatibility `pulse`, `card-v4-validate`, `card-v4-convert`, `card-v4-check-change`) MUST require explicit flags for mode, paths, and exact `sha256:` byte pins where applicable. Missing selectors MUST refuse with exit `2` before opening any input file.
 - **Safe Diagnostics:** Diagnostics MUST follow the closed format `RULE <rule_name>: <safe_location>\n` (or `<rule_name>` mapped to FORMAT v3.1 `R1`–`R16` in v3 validation mode). Diagnostics MUST NEVER echo raw input values, input-controlled mapping keys, filesystem paths, secrets, parser exception text, or stack traces.
 - **Zero Silent Repair:** No reader MAY auto-strip unsupported fields, truncate overlong identifiers, invent missing host projects, normalize legacy logical keys, or fall back across schema versions or trust modes.
 
 ## 5. Honest Threat Model, Security & Access Control Invariants
 
-- **Single-UID Local Trust Limit:** The shipped local unsigned query mode (`--local-unsigned`) relies on an unverified local caller environment variable (`HALIGWARD_PULSE_AGENT`, with lower-precedence fallback `A2A_AGENT` and optional deprecated aliases). Any process running as the same OS UID can impersonate another valid member by setting that variable. Outputs MUST carry `caller.cryptographically_verified: false`, `caller.trust: "single-user local trust"`, and `known_limit: "caller not cryptographically verified; single-user local trust"`.
+- **Single-UID Local Trust Limit:** The shipped local unsigned query mode (`--local-unsigned`) relies on an unverified local caller environment variable (`CURATOR_PULSE_AGENT`, with lower-precedence fallback `A2A_AGENT` and optional deprecated aliases). Any process running as the same OS UID can impersonate another valid member by setting that variable. Outputs MUST carry `caller.cryptographically_verified: false`, `caller.trust: "single-user local trust"`, and `known_limit: "caller not cryptographically verified; single-user local trust"`.
 - **Byte-Integrity vs. Authority:** A verified SHA-256 content pin proves only that the read bytes matched the caller-supplied digest. It MUST NOT be treated as proof of provenance, canonicality, freshness, private-key possession, account registration, or execution authority.
 - **Trusted OS Principals & Filesystem Ancestry:** Input readers enforce `getuid() == geteuid()`, regular owner-held files (<= 1 MiB), and nonsymlink ancestor directories owned by root or the invoking UID without group/world write bits. Root and same-UID writers remain trusted principals outside Pulse's threat boundary.
 - **Rooted Containment:** Filesystem layout and publication operations MUST use a fixed Go toolchain (`>= 1.25.12` or `>= 1.26.5`) carrying the `os.Root` containment repair for CVE-2026-39822; trailing-separator escapes and symlink hops MUST refuse before destination access.

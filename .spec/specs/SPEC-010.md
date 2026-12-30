@@ -1,14 +1,14 @@
 # SPEC-010: Company Inventory (company-card/v1) & Explicit Pinned-Source Discovery
 
-<!-- axiloom-spec-sync: key=SPEC-010 type=spec state=accepted rev_no=5 rev_id=rev_nul5acsosbxeoflcgqwwdi6acu -->
+<!-- axiloom-spec-sync: key=SPEC-010 type=spec state=accepted rev_no=6 rev_id=rev_pfkwkjuqzqfqvtdhal4i54x3ru -->
 
-> **Key:** `SPEC-010` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_nul5acsosbxeoflcgqwwdi6acu`)
+> **Key:** `SPEC-010` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_pfkwkjuqzqfqvtdhal4i54x3ru`)
 > **Grounded On:** [SPEC-009](./SPEC-009.md)
 > **Supports:** [CONF-003](./CONF-003.md), [SPEC-011](./SPEC-011.md)
 
 ## 1. Abstract, Scope & Non-Goals
 
-This specification defines the closed `company-card/v1` inventory format, the closed JSON `pulse-sources/v1` manifest format, and the read-only multi-source discovery projection (`haligward-pulse me --local-unsigned --view discovery`) emitting `pulse-view/v2` over explicitly pinned local cards under an admitted read root.
+This specification defines the closed `company-card/v1` inventory format, the closed JSON `pulse-sources/v1` manifest format, and the read-only multi-source discovery projection (`curator-pulse me --local-unsigned --view discovery`) emitting `pulse-view/v2` over explicitly pinned local cards under an admitted read root.
 
 ### Scope
 - Closed `company-card/v1` schema (company root keeper, `parent: null` root termination, local/remote product inventory entries, `parent_alias` edge matching, optional inventory `card.revision` pin).
@@ -19,7 +19,7 @@ This specification defines the closed `company-card/v1` inventory format, the cl
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Version-Control & Remote Card Hosting (Out of Scope)** (e.g., Git hosting or remote artifact store): discovery MUST NEVER fetch remote cards, search sibling directories ambiently, or look up Git revisions; remote inventory entries remain opaque (`remote_unavailable`).
 - **External Cryptographic Visibility & Cross-Operator Authorization (Out of Scope)** (`SPEC-019`): discovery uses single-UID local trust only; a complete hierarchy proves NO authentication, appointment authority, or visibility entitlement.
-- **External Messaging Transport & Session Host (Out of Scope)** (e.g., Matrix homeserver or Haligward Sanctuary): discovery performs zero account checks, room operations, or session launches.
+- **External Messaging Transport & Session Host (Out of Scope)** (e.g., Matrix homeserver or Curator Host): discovery performs zero account checks, room operations, or session launches.
 - **V4/V5 Discovery (Out of Scope):** `product-card/v4` and `product-card/v5` refuse `--view discovery` (`unsupported_schema`); discovery operates on `company-card/v1` and `product-card/v3` snapshots.
 
 ## 2. Terminology & Numbered Rule Inventory
@@ -56,7 +56,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ### CLI Syntax
 ```text
-haligward-pulse me --local-unsigned --view discovery \
+curator-pulse me --local-unsigned --view discovery \
   --card /admitted/root/product/product-card.yaml --revision sha256:<64HEX> \
   --sources /admitted/root/sources.json --sources-revision sha256:<64HEX> \
   --root /admitted/root --format json

@@ -1,8 +1,8 @@
 # CONF-002: Conversion, Atomic Publication & Pilot Change-Check Conformance Suite
 
-<!-- axiloom-spec-sync: key=CONF-002 type=conformance state=accepted rev_no=3 rev_id=rev_5ey6iniaczxgr46zdw7hnvgldy -->
+<!-- axiloom-spec-sync: key=CONF-002 type=conformance state=accepted rev_no=4 rev_id=rev_rp34kchaomu46nkm2p5entajry -->
 
-> **Key:** `CONF-002` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r3` (`rev_5ey6iniaczxgr46zdw7hnvgldy`)
+> **Key:** `CONF-002` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r4` (`rev_rp34kchaomu46nkm2p5entajry`)
 > **Grounded On:** [SPEC-006](./SPEC-006.md), [SPEC-007](./SPEC-007.md)
 
 ## 1. Abstract, Scope & Non-Goals

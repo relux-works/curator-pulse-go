@@ -1,14 +1,14 @@
 # SPEC-015: Product-Card v5 Human Membership & Declared Governance (pulse-view/v5)
 
-<!-- axiloom-spec-sync: key=SPEC-015 type=spec state=accepted rev_no=5 rev_id=rev_h2tw5y6ra6ex2fclw7quyrvewu -->
+<!-- axiloom-spec-sync: key=SPEC-015 type=spec state=accepted rev_no=6 rev_id=rev_qawwgef4bua775tf2cpgm2xxgi -->
 
-> **Key:** `SPEC-015` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_h2tw5y6ra6ex2fclw7quyrvewu`)
+> **Key:** `SPEC-015` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_qawwgef4bua775tf2cpgm2xxgi`)
 > **Grounded On:** [SPEC-004](./SPEC-004.md), [SPEC-014](./SPEC-014.md)
 > **Supports:** [CONF-004](./CONF-004.md), [SPEC-016](./SPEC-016.md)
 
 ## 1. Abstract, Scope & Non-Goals
 
-This specification defines the complete closed `product-card/v5` governance MVP format (adding `principals`, `HumanMember`, `HumanPrincipal`, `Contact`, `Governance`, and separating display `role` titles from mechanical `responsibility` codes) and the explicit read-only governance query (`haligward-pulse me --local-unsigned --view governance`) emitting closed 17-field `pulse-view/v5`.
+This specification defines the complete closed `product-card/v5` governance MVP format (adding `principals`, `HumanMember`, `HumanPrincipal`, `Contact`, `Governance`, and separating display `role` titles from mechanical `responsibility` codes) and the explicit read-only governance query (`curator-pulse me --local-unsigned --view governance`) emitting closed 17-field `pulse-view/v5`.
 
 ### Scope
 - Complete closed `product-card/v5` root and object extensions building on `product-card/v4` (`SPEC-004`) and canonical public keys (`SPEC-014`).
@@ -19,8 +19,8 @@ This specification defines the complete closed `product-card/v5` governance MVP 
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Owner Authentication & Protected Issuer Pinning (Out of Scope)**: A `Governance` section declares public owner contacts and keys only; it NEVER authenticates keys, proves private-key possession, grants operational authority, or refreshes a protected issuer pin.
-- **External Human Caller Authentication & Station Registry (Out of Scope)**: Humans are NEVER matched as `haligward-pulse` agent callers; human contacts do not participate in agent name resolution or caller matching.
-- **External Supervised Session Host & Agent Launcher (Out of Scope)** (e.g., Haligward Sanctuary): human members have zero runtime/profile/binding fields and MUST NOT synthesize an agent session.
+- **External Human Caller Authentication & Station Registry (Out of Scope)**: Humans are NEVER matched as `curator-pulse` agent callers; human contacts do not participate in agent name resolution or caller matching.
+- **External Supervised Session Host & Agent Launcher (Out of Scope)** (e.g., Curator Host): human members have zero runtime/profile/binding fields and MUST NOT synthesize an agent session.
 - **Legacy View Isolation:** Default (`v1`), `hierarchy` (`v3`), `routes` (`v4`), and `discovery` (`v2`) views MUST retain their formats and MUST refuse `product-card/v5` (`unsupported_schema`). Existing v3/v4 converter and change-checker (`SPEC-006`, `SPEC-007`) MUST refuse `product-card/v5`.
 
 ## 2. Terminology & Numbered Rule Inventory
@@ -67,7 +67,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ### CLI Syntax & Closed `pulse-view/v5` Root (17 Exact Keys)
 ```text
-haligward-pulse me --local-unsigned --view governance \
+curator-pulse me --local-unsigned --view governance \
   --card /absolute/clean/product-card.yaml \
   --revision sha256:<64-lowercase-hex> \
   --format json
@@ -100,7 +100,7 @@ haligward-pulse me --local-unsigned --view governance \
 ## 5. Honest Threat Model, Security & Access Control Invariants
 
 - **Title-Privilege Isolation:** Setting a worker's free display `role: "keeper"` MUST NOT grant `keeper` scope, reporting privilege, or governance authority; all authorization checks inspect mechanical `responsibility` ONLY.
-- **Human Caller Impersonation Prevention:** Supplying a human principal's contact localpart in `HALIGWARD_PULSE_AGENT` MUST refuse (`caller_unknown` or never match a human record).
+- **Human Caller Impersonation Prevention:** Supplying a human principal's contact localpart in `CURATOR_PULSE_AGENT` MUST refuse (`caller_unknown` or never match a human record).
 - **Unselected Principal/Key Integrity:** An invalid key, future `declared_state_at`, or forbidden secret on an UNSELECTED principal (not listed in `governance.owners`) MUST still fail whole-card validation (`card_invalid`).
 - **No Authority From Card Edits:** Replacing `product-card.yaml` NEVER updates an operator's protected issuer pin or authorizes a grant signer.
 

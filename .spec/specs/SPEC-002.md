@@ -1,14 +1,14 @@
 # SPEC-002: Product Cards, Stable Seats & Preservation Architecture
 
-<!-- axiloom-spec-sync: key=SPEC-002 type=spec state=accepted rev_no=6 rev_id=rev_sgz6l57dugnt6l5u5j3qgumq7m -->
+<!-- axiloom-spec-sync: key=SPEC-002 type=spec state=accepted rev_no=7 rev_id=rev_u4q6kqzepk5ev6bzamfhphmgp4 -->
 
-> **Key:** `SPEC-002` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_sgz6l57dugnt6l5u5j3qgumq7m`)
+> **Key:** `SPEC-002` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r7` (`rev_u4q6kqzepk5ev6bzamfhphmgp4`)
 > **Grounded On:** [AXIOM-001](./AXIOM-001.md)
 > **Supports:** [SPEC-003](./SPEC-003.md), [SPEC-017](./SPEC-017.md), [SPEC-018](./SPEC-018.md), [SPEC-020](./SPEC-020.md)
 
 ## 1. Abstract, Scope & Non-Goals
 
-Haligward Pulse defines a unified declarative architecture for product cards, immutable logical member seats, lossless versioned conversion, and bounded read-only organizational projections. A product card declares the desired team topology, project locations, profile selections, execution bindings, and communication routes of one product.
+Curator Pulse defines a unified declarative architecture for product cards, immutable logical member seats, lossless versioned conversion, and bounded read-only organizational projections. A product card declares the desired team topology, project locations, profile selections, execution bindings, and communication routes of one product.
 
 ### Scope
 - Core domain model separating Product, Project, Logical Member Seat, Execution Binding, Messaging Connection, Profile Selection, and Structural Topology.
@@ -18,7 +18,7 @@ Haligward Pulse defines a unified declarative architecture for product cards, im
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Messaging Transport & Account Provisioning (Out of Scope)** (e.g., Matrix homeserver or A2A messaging bridge): owns account registration, MXID reservation enforcement, room provisioning, federation JOINs, power levels, and message transport. Declaring a member or room in a product card MUST NOT create accounts, join rooms, or prove membership.
-- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Haligward Sanctuary or agent runtime launcher): owns process startup, session continuation, model execution, idle wakes, hook dispatch, and single-active-consumer custody. Product cards and Pulse queries MUST NOT launch or mutate sessions.
+- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Curator Host or agent runtime launcher): owns process startup, session continuation, model execution, idle wakes, hook dispatch, and single-active-consumer custody. Product cards and Pulse queries MUST NOT launch or mutate sessions.
 - **External Key Custody & Secret Store (Out of Scope)** (e.g., hardware KMS or OS Keychain): owns private keys, signing tokens, and bootstrap credentials. No secret, credential handle, or private key material MAY appear in a product card.
 - **External Version-Control & Canonical Writer Custody (Out of Scope)** (e.g., Git hosting or repository custodian): owns canonical branch custody, commit signing, and snapshot distribution.
 

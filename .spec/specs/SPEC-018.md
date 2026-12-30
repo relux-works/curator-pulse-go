@@ -1,8 +1,8 @@
 # SPEC-018: Deferred Product Host, Public Identity-Key Registry & Cross-Operator Custody
 
-<!-- axiloom-spec-sync: key=SPEC-018 type=spec state=accepted rev_no=5 rev_id=rev_ilxyqa5aaqb4sq7mr4uvnzeeki -->
+<!-- axiloom-spec-sync: key=SPEC-018 type=spec state=accepted rev_no=6 rev_id=rev_iijhjnkxb3gx7kmpwv4li42nvi -->
 
-> **Key:** `SPEC-018` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_ilxyqa5aaqb4sq7mr4uvnzeeki`)
+> **Key:** `SPEC-018` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_iijhjnkxb3gx7kmpwv4li42nvi`)
 > **Grounded On:** [SPEC-002](./SPEC-002.md), [SPEC-017](./SPEC-017.md)
 > **Supports:** [SPEC-019](./SPEC-019.md)
 
@@ -21,7 +21,7 @@ This specification defines the deferred architectural proposal for product struc
 - **Implementation Status (`open`):** This is an unimplemented specification proposal (`maturity: prose`). `pulse verify`, `pulse-key-index/v1`, `pulse-operator-keys/v1`, and shared multi-operator trust policy are NOT shipped; shipped `product-card/v4` and `product-card/v5` (`SPEC-015`) readers MUST reject these fields.
 - **External Key-Custody & Hardware/OS Signing Vault (Out of Scope)** (e.g., host-local OS Keychain / hardware KMS): owns non-extractable private keys, signing operations, and schema-2 logical record addressing `(kind, service, purpose, version)` with canonical 91-byte P-256 SPKI DER export and SHA-256 strict low-S signatures. Private keys NEVER leave the operator's host/OS principal, and vault deletion does NOT constitute published revocation.
 - **External Authority, Owner Grant Registry & Endorsement System (Out of Scope)**: owns operator identity admission, signed owner grant certificates, and cross-operator trust policies. Human-signed Git commits establish delivery provenance ONLY, never operational grants.
-- **External Supervised Session Host & Placement Fence (Out of Scope)** (e.g., Haligward Sanctuary): enforces single-active-executor lease epochs; a product card's desired binding cannot prove liveness or prevent duplicate execution.
+- **External Supervised Session Host & Placement Fence (Out of Scope)** (e.g., Curator Host): enforces single-active-executor lease epochs; a product card's desired binding cannot prove liveness or prevent duplicate execution.
 
 ## 2. Terminology & Numbered Rule Inventory
 

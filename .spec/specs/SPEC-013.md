@@ -1,14 +1,14 @@
 # SPEC-013: Declared Directed DM Descriptors & Exact Room Routes (pulse-view/v4)
 
-<!-- axiloom-spec-sync: key=SPEC-013 type=spec state=accepted rev_no=5 rev_id=rev_ky363c7tm2gcyd6gsctnxmfuke -->
+<!-- axiloom-spec-sync: key=SPEC-013 type=spec state=accepted rev_no=6 rev_id=rev_oprsirxxkmsgiodfew56u7y7ue -->
 
-> **Key:** `SPEC-013` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_ky363c7tm2gcyd6gsctnxmfuke`)
+> **Key:** `SPEC-013` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_oprsirxxkmsgiodfew56u7y7ue`)
 > **Grounded On:** [SPEC-011](./SPEC-011.md), [SPEC-012](./SPEC-012.md)
 > **Supports:** [CONF-003](./CONF-003.md)
 
 ## 1. Abstract, Scope & Non-Goals
 
-This specification defines the normative contract for the declared routes projection (`haligward-pulse me --local-unsigned --view routes`) over one explicitly pinned `product-card/v3` or `product-card/v4` snapshot, returning closed 19-field `pulse-view/v4`: the complete one-card hierarchy (`SPEC-011`) augmented with declaration-only directed DM descriptors (`dm_routes`, contract `a2a-agent-dm/v1`) and deterministic room routes (`room_routes`).
+This specification defines the normative contract for the declared routes projection (`curator-pulse me --local-unsigned --view routes`) over one explicitly pinned `product-card/v3` or `product-card/v4` snapshot, returning closed 19-field `pulse-view/v4`: the complete one-card hierarchy (`SPEC-011`) augmented with declaration-only directed DM descriptors (`dm_routes`, contract `a2a-agent-dm/v1`) and deterministic room routes (`room_routes`).
 
 ### Scope
 - CLI invocation and closed 19-field `pulse-view/v4` output schema (`pulse-view/v3` fields + `dm_routes` + `room_routes`).
@@ -65,7 +65,7 @@ pair_key = hex_lower(SHA256(preimage))
 
 ### CLI Syntax
 ```text
-haligward-pulse me --local-unsigned --view routes \
+curator-pulse me --local-unsigned --view routes \
   --card /absolute/clean/product-card.yaml \
   --revision sha256:<64-lowercase-hex> \
   --format json

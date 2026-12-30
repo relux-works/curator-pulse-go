@@ -1,8 +1,8 @@
 # CONF-004: Product-Card v5 Public Keys, Governance & Bounded Environment Conformance Suite
 
-<!-- axiloom-spec-sync: key=CONF-004 type=conformance state=accepted rev_no=3 rev_id=rev_lvrcdb52yxghydd4dhgksf256i -->
+<!-- axiloom-spec-sync: key=CONF-004 type=conformance state=accepted rev_no=4 rev_id=rev_5yojqbmcsgsh36xhrkxqyrah2u -->
 
-> **Key:** `CONF-004` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r3` (`rev_lvrcdb52yxghydd4dhgksf256i`)
+> **Key:** `CONF-004` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r4` (`rev_5yojqbmcsgsh36xhrkxqyrah2u`)
 > **Grounded On:** [SPEC-014](./SPEC-014.md), [SPEC-015](./SPEC-015.md), [SPEC-016](./SPEC-016.md)
 
 ## 1. Abstract, Scope & Non-Goals
@@ -11,7 +11,7 @@ This executable conformance vector suite (`CONF-004`) verifies `product-card/v5`
 
 ### Conformance Metadata
 - **Vector Paths (`vector_path`):** `docs/fixtures/v5/governance-v5.json`, `docs/fixtures/v5/environment-authored-v5.json`, `docs/fixtures/v5/environment-source-v3.json`, `docs/fixtures/v5/environment-preservation-ledger.json`, `docs/fixtures/identity-keys/fixture-key.json`, `internal/cardv4/v5_test.go`, `internal/cardv4/environment_test.go`, `internal/pulse/governance_test.go`, `internal/pulse/environment_v5_test.go`, `internal/pulse/environment_effect_test.go`, `internal/pulse/environment_preservation_test.go`, `internal/pulse/environment_receipt_test.go`
-- **Primary Runner Tool (`runner_tool`):** `TOOL-005` (`go test -race -count=1 ./internal/cardv4 ./internal/pulse`), `TOOL-001` (`haligward-pulse`), `TOOL-002` (`card-v4-validate`)
+- **Primary Runner Tool (`runner_tool`):** `TOOL-005` (`go test -race -count=1 ./internal/cardv4 ./internal/pulse`), `TOOL-001` (`curator-pulse`), `TOOL-002` (`card-v4-validate`)
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Owner Signing, Protected Issuer Pinning & Live Manager Launch (Out of Scope)**: Passing `CONF-004` proves canonical point decoding (`Ed25519`, `P-256`, `BIP-340`), closed schema validation, bounded target authorization, and lossless ledger preservation ONLY; it does NOT verify private-key possession, revocation feeds, or live external session launch readback.

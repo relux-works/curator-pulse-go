@@ -1,8 +1,8 @@
 # CONF-005: Naming Vectors, Static Capability Admission & Build-Qualification Conformance Suite
 
-<!-- axiloom-spec-sync: key=CONF-005 type=conformance state=accepted rev_no=3 rev_id=rev_fxcdyuo2jjy3qcwz5agodheq5u -->
+<!-- axiloom-spec-sync: key=CONF-005 type=conformance state=accepted rev_no=4 rev_id=rev_r6ndzztbidwnzshmty45ptkaui -->
 
-> **Key:** `CONF-005` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r3` (`rev_fxcdyuo2jjy3qcwz5agodheq5u`)
+> **Key:** `CONF-005` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r4` (`rev_r6ndzztbidwnzshmty45ptkaui`)
 > **Grounded On:** [REG-001](./REG-001.md), [SPEC-017](./SPEC-017.md), [SPEC-021](./SPEC-021.md)
 
 ## 1. Abstract, Scope & Non-Goals
@@ -32,7 +32,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 - `Admit`: Static AST scans, capture helpers, registration boundary controls, full `-race` + `go vet` lanes, and clean-tree `go version -m` attribution all pass with zero defects.
 - `Refuse`: Any forbidden production import, unadmitted dependency, failed known-violation plant control, data race, vet diagnostic, dirty build stamp, or shared writable `TMPDIR` fails qualification.
-- `Close`: Unselected external v3 integration lane (`HALIGWARD_PULSE_V3_INTEGRATION_INPUT` unset -> `SKIP`), unimplemented `project-star-v1` resolver vectors, and Linux dual-platform qualification remain explicitly marked non-claimed.
+- `Close`: Unselected external v3 integration lane (`CURATOR_PULSE_V3_INTEGRATION_INPUT` unset -> `SKIP`), unimplemented `project-star-v1` resolver vectors, and Linux dual-platform qualification remain explicitly marked non-claimed.
 
 ## 4. Wire / CLI / Config / Registry Contract
 

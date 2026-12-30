@@ -1,8 +1,8 @@
 # SPEC-012: Optional Paired Room Metadata & Declaration Preservation
 
-<!-- axiloom-spec-sync: key=SPEC-012 type=spec state=accepted rev_no=5 rev_id=rev_uz4zj7mfq7pfqwcu2yf2detmhm -->
+<!-- axiloom-spec-sync: key=SPEC-012 type=spec state=accepted rev_no=6 rev_id=rev_t7bwdrdhtrws7c2wegrqmz4uti -->
 
-> **Key:** `SPEC-012` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_uz4zj7mfq7pfqwcu2yf2detmhm`)
+> **Key:** `SPEC-012` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_t7bwdrdhtrws7c2wegrqmz4uti`)
 > **Grounded On:** [SPEC-004](./SPEC-004.md)
 > **Supports:** [CONF-003](./CONF-003.md), [SPEC-013](./SPEC-013.md)
 

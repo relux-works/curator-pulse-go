@@ -1,8 +1,8 @@
 # SPEC-019: Historical Signed-Caller Successor & Protected Source/Visibility Contract
 
-<!-- axiloom-spec-sync: key=SPEC-019 type=spec state=accepted rev_no=5 rev_id=rev_aal7k5ydok4zslqjql2cjkwq24 -->
+<!-- axiloom-spec-sync: key=SPEC-019 type=spec state=accepted rev_no=6 rev_id=rev_dnabz6ygomhwndg6ps2ycicwry -->
 
-> **Key:** `SPEC-019` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_aal7k5ydok4zslqjql2cjkwq24`)
+> **Key:** `SPEC-019` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_dnabz6ygomhwndg6ps2ycicwry`)
 > **Grounded On:** [SPEC-008](./SPEC-008.md), [SPEC-018](./SPEC-018.md)
 > **Supports:** [REG-001](./REG-001.md)
 
@@ -76,4 +76,4 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 | Non-slug `operator_ref` bijection (`HP-SIGNED-004`) | `open` (`prose`) | Safe publisher slug `operator-a` maps 1-to-1 to preserved `Operator A` without path interpolation; unadmitted/conflicting alias refuses |
 | Historical vs. last-received & withdrawn (`HP-SIGNED-006`) | `open` (`prose`) | Fresh `last-received` yields `qualified-at-evaluation`; `historical` or withdrawn intact source yields `historical-reference` only |
 | Expiry vs. staleness separation (`HP-SIGNED-006`) | `open` (`prose`) | Exclusive `evaluated_at == not_after` refuses even on fresh context; stale context inside validity interval refuses current qualification |
-| Non-interference & discriminator protection (`HP-SIGNED-001`, `HP-SIGNED-003`) | `CONF-003`, `CONF-004` (shipped guard) | Shipped `haligward-pulse` refuses `--caller-binding` / `--visibility-policy` (`usage` exit 2) and retains shipped v5 / v2 contracts |
+| Non-interference & discriminator protection (`HP-SIGNED-001`, `HP-SIGNED-003`) | `CONF-003`, `CONF-004` (shipped guard) | Shipped `curator-pulse` refuses `--caller-binding` / `--visibility-policy` (`usage` exit 2) and retains shipped v5 / v2 contracts |

@@ -1,17 +1,17 @@
 # CONF-003: Pulse Local Query, Environment, Discovery, Hierarchy & Routes Conformance Suite
 
-<!-- axiloom-spec-sync: key=CONF-003 type=conformance state=accepted rev_no=3 rev_id=rev_74okc5xi4hoiyzlmejssn5fofu -->
+<!-- axiloom-spec-sync: key=CONF-003 type=conformance state=accepted rev_no=4 rev_id=rev_vyfbxxvyvtiaequyyrsyibzvpa -->
 
-> **Key:** `CONF-003` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r3` (`rev_74okc5xi4hoiyzlmejssn5fofu`)
+> **Key:** `CONF-003` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r4` (`rev_vyfbxxvyvtiaequyyrsyibzvpa`)
 > **Grounded On:** [SPEC-008](./SPEC-008.md), [SPEC-009](./SPEC-009.md), [SPEC-010](./SPEC-010.md), [SPEC-011](./SPEC-011.md), [SPEC-012](./SPEC-012.md), [SPEC-013](./SPEC-013.md)
 
 ## 1. Abstract, Scope & Non-Goals
 
-This executable conformance vector suite (`CONF-003`) verifies all shipped v1–v4 read-only `haligward-pulse` (compatibility `pulse`) query projections: local unsigned self query (`SPEC-008`), legacy declared self environment (`SPEC-009`), company inventory and multi-source discovery (`SPEC-010`), one-card hierarchy (`SPEC-011`), paired room metadata projection (`SPEC-012`), and declared DM and room routes (`SPEC-013`).
+This executable conformance vector suite (`CONF-003`) verifies all shipped v1–v4 read-only `curator-pulse` (compatibility `pulse`) query projections: local unsigned self query (`SPEC-008`), legacy declared self environment (`SPEC-009`), company inventory and multi-source discovery (`SPEC-010`), one-card hierarchy (`SPEC-011`), paired room metadata projection (`SPEC-012`), and declared DM and room routes (`SPEC-013`).
 
 ### Conformance Metadata
-- **Vector Paths (`vector_path`):** `internal/pulse/testdata/discovery-base-v2.json`, `internal/pulse/testdata/legacy-v3-environment.json`, `internal/pulse/testdata/legacy-company-environment.json`, `internal/pulse/testdata/before-routes-v3-self.json`, `internal/pulse/testdata/before-routes-v4-self.json`, `internal/pulse/testdata/before-routes-v3-hierarchy.json`, `internal/pulse/testdata/before-routes-v4-hierarchy.json`, `internal/pulse/pulse_test.go`, `internal/pulse/env_test.go`, `internal/pulse/environment_test.go`, `internal/pulse/discovery_test.go`, `internal/pulse/discovery_input_test.go`, `internal/pulse/hierarchy_test.go`, `internal/pulse/routes_test.go`, `internal/pulse/root_trust_test.go`, `internal/pulse/reporting_precedence_test.go`, `internal/pulse/federation_test.go`, `internal/pulse/v4_test.go`, `cmd/haligward-pulse/main_test.go`
-- **Primary Runner Tool (`runner_tool`):** `TOOL-005` (`go test -race -count=1 ./internal/pulse ./cmd/haligward-pulse`) and `TOOL-001` (`haligward-pulse`)
+- **Vector Paths (`vector_path`):** `internal/pulse/testdata/discovery-base-v2.json`, `internal/pulse/testdata/legacy-v3-environment.json`, `internal/pulse/testdata/legacy-company-environment.json`, `internal/pulse/testdata/before-routes-v3-self.json`, `internal/pulse/testdata/before-routes-v4-self.json`, `internal/pulse/testdata/before-routes-v3-hierarchy.json`, `internal/pulse/testdata/before-routes-v4-hierarchy.json`, `internal/pulse/pulse_test.go`, `internal/pulse/env_test.go`, `internal/pulse/environment_test.go`, `internal/pulse/discovery_test.go`, `internal/pulse/discovery_input_test.go`, `internal/pulse/hierarchy_test.go`, `internal/pulse/routes_test.go`, `internal/pulse/root_trust_test.go`, `internal/pulse/reporting_precedence_test.go`, `internal/pulse/federation_test.go`, `internal/pulse/v4_test.go`, `cmd/curator-pulse/main_test.go`
+- **Primary Runner Tool (`runner_tool`):** `TOOL-005` (`go test -race -count=1 ./internal/pulse ./cmd/curator-pulse`) and `TOOL-001` (`curator-pulse`)
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Cryptographic Caller Attestation & Messaging Delivery (Out of Scope)** (`SPEC-019`, `SPEC-020`): `CONF-003` verifies single-UID local-unsigned query behavior and refusal of unsupported signed-caller flags; it does NOT qualify cryptographic caller verification, shared-display clients, or Matrix room JOINs.
@@ -23,7 +23,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 | Rule ID | State | Normative Requirement |
 | --- | --- | --- |
 | `HP-CONF3-001` | `decided` | Trust-boundary tests MUST verify `uid != euid`, nonsymlink ancestry, root/UID directory ownership, `mode & 0o022 == 0` write restrictions, regular-file checks (refusing symlinks/FIFOs/dirs), `1 MiB` byte limit, and exact `sha256:` content pinning (`input_trust`, `input_path`, `input_limit`, `source_digest`). |
-| `HP-CONF3-002` | `decided` | Caller-context tests MUST verify `HALIGWARD_PULSE_AGENT` -> compat aliases -> `A2A_AGENT` precedence, exact bare-localpart matching, cross-homeserver `caller_ambiguous` refusal, `caller_unknown`, and refusal of unsupported signed/policy selectors (`usage` exit `2`). |
+| `HP-CONF3-002` | `decided` | Caller-context tests MUST verify `CURATOR_PULSE_AGENT` -> compat aliases -> `A2A_AGENT` precedence, exact bare-localpart matching, cross-homeserver `caller_ambiguous` refusal, `caller_unknown`, and refusal of unsupported signed/policy selectors (`usage` exit `2`). |
 | `HP-CONF3-003` | `decided` | Discovery and hierarchy tests MUST verify `company-card/v1` + `pulse-sources/v1` composition, read-root confinement, 32-card/16-MiB/10,000-member/64-hop budgets, `relation_conflict` precedence over `input_limit`, external keeper alias preservation, and 7-field summary minimization. |
 | `HP-CONF3-004` | `decided` | Routes tests MUST verify closed 19-field `pulse-view/v4`, exact `a2a-agent-dm/v1` symmetric `pair_key` invariance, reason precedence (`non_chat` > `caller_class_unsupported` > `target_class_unsupported`), outgoing MXID `identity_conflict`, paired `RoomDeclaration` replacement, bytewise null-first sorting, and exact 8-field deduplication. |
 
@@ -36,14 +36,14 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 ## 4. Wire / CLI / Config / Registry Contract
 
 ```text
-TMPDIR="$PRIVATE_0700_TMP" go test -race -p 2 -count=1 ./internal/pulse ./cmd/haligward-pulse
-TMPDIR="$PRIVATE_0700_TMP" go vet -p 2 ./internal/pulse ./cmd/haligward-pulse
+TMPDIR="$PRIVATE_0700_TMP" go test -race -p 2 -count=1 ./internal/pulse ./cmd/curator-pulse
+TMPDIR="$PRIVATE_0700_TMP" go vet -p 2 ./internal/pulse ./cmd/curator-pulse
 ```
 
 ### Executable Suite Matrix
 | Test Suite | Governing SPEC | Key Assertions |
 | --- | --- | --- |
-| `cmd/haligward-pulse/main_test.go`, `internal/pulse/env_test.go`, `pulse_test.go`, `v4_test.go` | `SPEC-008` | `pulse-view/v1` v3/v4 self-only, env fallback precedence, CLI exit `0`/`1`/`2`, hidden-data invariance |
+| `cmd/curator-pulse/main_test.go`, `internal/pulse/env_test.go`, `pulse_test.go`, `v4_test.go` | `SPEC-008` | `pulse-view/v1` v3/v4 self-only, env fallback precedence, CLI exit `0`/`1`/`2`, hidden-data invariance |
 | `internal/pulse/root_trust_test.go` | `SPEC-008`, `SPEC-010` | Ancestor symlink/owner/mode/UID trust refusals (`input_trust`) |
 | `internal/pulse/environment_test.go` | `SPEC-009` | `pulse-view/v2` + `pulse-environment/v1` complete/incomplete states, `working_root` precedence, `environment_invalid` |
 | `internal/pulse/discovery_test.go`, `discovery_input_test.go`, `reporting_precedence_test.go` | `SPEC-010` | `company-card/v1`, `pulse-sources/v1`, boundaries, `remote_source_unsupported`, `relation_conflict` > `input_limit` |
@@ -59,5 +59,5 @@ TMPDIR="$PRIVATE_0700_TMP" go vet -p 2 ./internal/pulse ./cmd/haligward-pulse
 
 | Gate | Tooling | Expected Verdict |
 | --- | --- | --- |
-| Full `internal/pulse` & `cmd/haligward-pulse` `-race` suite | `TOOL-005`, `TOOL-001` | PASS (`0` fails, `0` races, `0` vet warnings) |
+| Full `internal/pulse` & `cmd/curator-pulse` `-race` suite | `TOOL-005`, `TOOL-001` | PASS (`0` fails, `0` races, `0` vet warnings) |
 | Golden JSON baseline checks (`internal/pulse/testdata/*.json`) | `TOOL-005` | Byte-for-byte / exact closed-object schema equality |

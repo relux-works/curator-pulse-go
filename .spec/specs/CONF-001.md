@@ -1,8 +1,8 @@
 # CONF-001: V3/V4 Product-Card Conformance Corpus & Refusal Oracles
 
-<!-- axiloom-spec-sync: key=CONF-001 type=conformance state=accepted rev_no=5 rev_id=rev_ehsghf2eeamif7zokswa4syqhy -->
+<!-- axiloom-spec-sync: key=CONF-001 type=conformance state=accepted rev_no=6 rev_id=rev_vrna6cpkbiyymn6g2sr34v35py -->
 
-> **Key:** `CONF-001` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_ehsghf2eeamif7zokswa4syqhy`)
+> **Key:** `CONF-001` · **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_vrna6cpkbiyymn6g2sr34v35py`)
 > **Grounded On:** [SPEC-003](./SPEC-003.md), [SPEC-004](./SPEC-004.md)
 > **Supports:** [SPEC-005](./SPEC-005.md)
 
@@ -51,7 +51,7 @@ Each oracle entry is a closed JSON object:
 ### Verdict Semantics
 - `Admit`: Runner executes all selected vectors with exact `(result, rule, location, exit)` match, zero unexpected file writes, and zero data races.
 - `Refuse`: Any mismatched rule, mismatched location, mismatched exit code, non-empty refusal stdout, or unintended mutation fails the conformance suite.
-- `Close`: Unselected optional external integration lanes (e.g., unset `HALIGWARD_PULSE_V3_INTEGRATION_INPUT`) MUST report explicitly as `SKIP`, NEVER `PASS`.
+- `Close`: Unselected optional external integration lanes (e.g., unset `CURATOR_PULSE_V3_INTEGRATION_INPUT`) MUST report explicitly as `SKIP`, NEVER `PASS`.
 
 ## 4. Wire / CLI / Config / Registry Contract
 

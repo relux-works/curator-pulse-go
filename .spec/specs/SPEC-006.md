@@ -1,8 +1,8 @@
 # SPEC-006: Explicit v3-to-v4 Conversion & Atomic Destination Publication
 
-<!-- axiloom-spec-sync: key=SPEC-006 type=spec state=accepted rev_no=5 rev_id=rev_57huhpyapfs6yl56edv2k3up44 -->
+<!-- axiloom-spec-sync: key=SPEC-006 type=spec state=accepted rev_no=6 rev_id=rev_scehmpfnuy2hkkqmjxb7bvdbx4 -->
 
-> **Key:** `SPEC-006` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_57huhpyapfs6yl56edv2k3up44`)
+> **Key:** `SPEC-006` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_scehmpfnuy2hkkqmjxb7bvdbx4`)
 > **Grounded On:** [SPEC-005](./SPEC-005.md)
 > **Supports:** [CONF-002](./CONF-002.md), [SPEC-007](./SPEC-007.md)
 
@@ -18,7 +18,7 @@ This specification defines the normative contract for explicit, deterministic, l
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Messaging Transport & Account Provisioning (Out of Scope)** (e.g., Matrix homeserver or A2A bridge): conversion MUST NOT register accounts, probe accounts, join rooms, or alter subscriptions on any server.
-- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Haligward Sanctuary or agent runtime launcher): conversion MUST NOT start, stop, or reconfigure any running agent or service.
+- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Curator Host or agent runtime launcher): conversion MUST NOT start, stop, or reconfigure any running agent or service.
 - **External Per-Member Cutover & Rollback Execution (Out of Scope)** (`SPEC-007`, `SPEC-020`): conversion preserves EVERY existing chat member as `legacy-exact`; it never executes per-member cutover or live card replacement automatically.
 - **External Storage Hardware & Filesystem Durability Guarantees (Out of Scope)**: directory fsync completion reports OS kernel acknowledgment only; hardware cache volatility and uncatchable power loss remain external.
 

@@ -1,14 +1,14 @@
 # SPEC-011: Caller-Relative One-Card Hierarchy (pulse-view/v3) & External-Parent Boundaries
 
-<!-- axiloom-spec-sync: key=SPEC-011 type=spec state=accepted rev_no=5 rev_id=rev_h7aj5juf2xppm6epg5dk6qdovm -->
+<!-- axiloom-spec-sync: key=SPEC-011 type=spec state=accepted rev_no=6 rev_id=rev_k6nmf337zjmiqcqqqvpzjzoywm -->
 
-> **Key:** `SPEC-011` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_h7aj5juf2xppm6epg5dk6qdovm`)
+> **Key:** `SPEC-011` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_k6nmf337zjmiqcqqqvpzjzoywm`)
 > **Grounded On:** [SPEC-008](./SPEC-008.md), [SPEC-010](./SPEC-010.md)
 > **Supports:** [CONF-003](./CONF-003.md), [SPEC-013](./SPEC-013.md)
 
 ## 1. Abstract, Scope & Non-Goals
 
-This specification defines the normative contract for the caller-relative one-card hierarchy projection (`haligward-pulse me --local-unsigned --view hierarchy`) over one explicitly pinned `product-card/v3` or `product-card/v4` snapshot, emitting closed `pulse-view/v3` with same-level peers, direct reports, descendants, nearest-first superiors, full qualified MXIDs, and unresolved external-parent boundaries.
+This specification defines the normative contract for the caller-relative one-card hierarchy projection (`curator-pulse me --local-unsigned --view hierarchy`) over one explicitly pinned `product-card/v3` or `product-card/v4` snapshot, emitting closed `pulse-view/v3` with same-level peers, direct reports, descendants, nearest-first superiors, full qualified MXIDs, and unresolved external-parent boundaries.
 
 ### Scope
 - CLI invocation and closed 17-field `pulse-view/v3` output schema derived from a single pinned v3 or v4 product card.
@@ -54,7 +54,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ### CLI Syntax
 ```text
-haligward-pulse me --local-unsigned --view hierarchy \
+curator-pulse me --local-unsigned --view hierarchy \
   --card /absolute/clean/product-card.yaml \
   --revision sha256:<64-lowercase-hex> \
   --format json

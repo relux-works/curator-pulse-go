@@ -1,8 +1,8 @@
 # SPEC-017: Full DNS & Compact Messaging Naming Contract and Deferred Resolver
 
-<!-- axiloom-spec-sync: key=SPEC-017 type=spec state=accepted rev_no=5 rev_id=rev_knafiqb575yft2j7ukvdsxbtwa -->
+<!-- axiloom-spec-sync: key=SPEC-017 type=spec state=accepted rev_no=6 rev_id=rev_5oafvcxb6tkpm4hxropke5kqdq -->
 
-> **Key:** `SPEC-017` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_knafiqb575yft2j7ukvdsxbtwa`)
+> **Key:** `SPEC-017` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_5oafvcxb6tkpm4hxropke5kqdq`)
 > **Grounded On:** [SPEC-002](./SPEC-002.md)
 > **Supports:** [CONF-005](./CONF-005.md), [SPEC-018](./SPEC-018.md), [SPEC-020](./SPEC-020.md)
 

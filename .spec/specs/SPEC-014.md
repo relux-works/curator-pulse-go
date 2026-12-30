@@ -1,8 +1,8 @@
 # SPEC-014: Canonical Public-Key Descriptors & Key-Purpose Separation
 
-<!-- axiloom-spec-sync: key=SPEC-014 type=spec state=accepted rev_no=5 rev_id=rev_i2jhe76rqz3uoyjmpbjwtpixl4 -->
+<!-- axiloom-spec-sync: key=SPEC-014 type=spec state=accepted rev_no=6 rev_id=rev_kkstk7akb7qis44mqmpszy6csi -->
 
-> **Key:** `SPEC-014` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_i2jhe76rqz3uoyjmpbjwtpixl4`)
+> **Key:** `SPEC-014` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_kkstk7akb7qis44mqmpszy6csi`)
 > **Grounded On:** [SPEC-004](./SPEC-004.md)
 > **Supports:** [CONF-004](./CONF-004.md), [SPEC-015](./SPEC-015.md)
 
@@ -17,7 +17,7 @@ This specification defines the closed `PublicKey` canonical public-key descripto
 - Two-pass typed public-codec privacy scan permitting validated `public_bytes` and `key_id` without relaxing `secret_value_forbidden` anywhere else.
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
-- **External Key Custody, Private Keys & Signing Operations (Out of Scope)** (e.g., hardware KMS, OS Keychain, or SSH/Git key stores): Haligward Pulse validates PUBLIC points only. Canonical point decoding NEVER proves private-key possession, owner identity, chain/revocation freshness, or signing authority.
+- **External Key Custody, Private Keys & Signing Operations (Out of Scope)** (e.g., hardware KMS, OS Keychain, or SSH/Git key stores): Curator Pulse validates PUBLIC points only. Canonical point decoding NEVER proves private-key possession, owner identity, chain/revocation freshness, or signing authority.
 - **External Authenticated Public-Data Intake & Protected Issuer Pinning (Out of Scope)** (e.g., owner grant registry or out-of-band key verification): a card replacement MUST NEVER refresh a protected issuer pin or implicitly select a first/newest/only-active key.
 - **External Blockchain / Relay / Ledger Lookup (Out of Scope)**: no network or chain query occurs; unseen later revocations are strictly `unknown`.
 
@@ -91,7 +91,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 - `declared_state_future`: `declared_state_at > evaluation_time`.
 - `public_key_validity`: Invalid `UTCSecond` format/date or `not_before >= not_after`.
 - `evaluation_time`: Missing or invalid evaluation timestamp supplied to validator.
-- *(At the `haligward-pulse` CLI query boundary, all card-level `public_key_*` failures safely collapse to `card_invalid` exit `1` without echoing raw key bytes.)*
+- *(At the `curator-pulse` CLI query boundary, all card-level `public_key_*` failures safely collapse to `card_invalid` exit `1` without echoing raw key bytes.)*
 
 ## 5. Honest Threat Model, Security & Access Control Invariants
 

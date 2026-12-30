@@ -1,14 +1,14 @@
 # SPEC-009: Legacy Declared Self Environment & Launch-Coordinate Boundary
 
-<!-- axiloom-spec-sync: key=SPEC-009 type=spec state=accepted rev_no=5 rev_id=rev_brcx3eeyxbaufpt55wylpb445y -->
+<!-- axiloom-spec-sync: key=SPEC-009 type=spec state=accepted rev_no=6 rev_id=rev_3dhrg5cahyiyigtx43kwdqszp4 -->
 
-> **Key:** `SPEC-009` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_brcx3eeyxbaufpt55wylpb445y`)
+> **Key:** `SPEC-009` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_3dhrg5cahyiyigtx43kwdqszp4`)
 > **Grounded On:** [SPEC-008](./SPEC-008.md)
 > **Supports:** [CONF-003](./CONF-003.md), [SPEC-010](./SPEC-010.md), [SPEC-016](./SPEC-016.md)
 
 ## 1. Abstract, Scope & Non-Goals
 
-This specification defines the normative contract for the legacy declared self-environment projection (`haligward-pulse me --local-unsigned --view environment`) over one explicitly pinned `product-card/v3` or `company-card/v1` snapshot, returning closed `pulse-view/v2` with `self.environment` (`pulse-environment/v1`), together with the closed optional member extension `pulse-member-environment/v1`.
+This specification defines the normative contract for the legacy declared self-environment projection (`curator-pulse me --local-unsigned --view environment`) over one explicitly pinned `product-card/v3` or `company-card/v1` snapshot, returning closed `pulse-view/v2` with `self.environment` (`pulse-environment/v1`), together with the closed optional member extension `pulse-member-environment/v1`.
 
 ### Scope
 - Closed optional member extension `pulse` (`schema: "pulse-member-environment/v1"`) on `product-card/v3` and `company-card/v1` members.
@@ -17,7 +17,7 @@ This specification defines the normative contract for the legacy declared self-e
 - Whole-card validation of all supplied member extensions prior to projecting only the caller's environment.
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
-- **External Supervised Session Host & Agent Launcher (Out of Scope)** (e.g., Haligward Sanctuary or agent runtime launcher): consumes declared environment coordinates only after independently admitting working root, profile installation, config profile, and proxy configuration; a `state: "complete"` declaration NEVER grants launch permission.
+- **External Supervised Session Host & Agent Launcher (Out of Scope)** (e.g., Curator Host or agent runtime launcher): consumes declared environment coordinates only after independently admitting working root, profile installation, config profile, and proxy configuration; a `state: "complete"` declaration NEVER grants launch permission.
 - **External Proxy & Network Configuration Provider (Out of Scope)**: symbolic `network.ref` and `a2a.config_profile` selectors are opaque names resolved solely by the downstream consumer's admitted config; Pulse never inspects proxy configs or dials networks.
 - **External Filesystem & Profile Custody (Out of Scope)**: Pulse validates declared relative coordinate syntax ONLY; it NEVER opens, stats, or checks existence/symlinks of `working_root`, `profiles_root`, or `profile.path`.
 - **Product-Card v5 Environment & Explicit Targets (`SPEC-016`)**: `product-card/v5` uses `pulse-view/v6` / `pulse-view/v7`; `product-card/v4` refuses `--view environment` (`unsupported_schema`).

@@ -1,14 +1,14 @@
 # SPEC-016: Product-Card v5 Self & Bounded Target Environment Projections (pulse-view/v6, v7)
 
-<!-- axiloom-spec-sync: key=SPEC-016 type=spec state=accepted rev_no=5 rev_id=rev_cuhu5j7dzwnwmfbzzisiwdst7q -->
+<!-- axiloom-spec-sync: key=SPEC-016 type=spec state=accepted rev_no=6 rev_id=rev_4apqd5b3kkytk2cfbmsuvhaziu -->
 
-> **Key:** `SPEC-016` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_cuhu5j7dzwnwmfbzzisiwdst7q`)
+> **Key:** `SPEC-016` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_4apqd5b3kkytk2cfbmsuvhaziu`)
 > **Grounded On:** [SPEC-009](./SPEC-009.md), [SPEC-015](./SPEC-015.md)
 > **Supports:** [CONF-004](./CONF-004.md), [REG-001](./REG-001.md)
 
 ## 1. Abstract, Scope & Non-Goals
 
-This specification defines the normative contract for `haligward-pulse me --local-unsigned --view environment` on `product-card/v5` snapshots (`SPEC-015`): self environment projection (`pulse-view/v6` with `pulse-environment/v1`) and bounded explicit target environment projection via `--member EXACT_ID` (`pulse-view/v7` with `pulse-environment/v2` supporting nullable chat identities for non-chat targets), together with the strict authoring preservation ledger and usable-adoption boundary.
+This specification defines the normative contract for `curator-pulse me --local-unsigned --view environment` on `product-card/v5` snapshots (`SPEC-015`): self environment projection (`pulse-view/v6` with `pulse-environment/v1`) and bounded explicit target environment projection via `--member EXACT_ID` (`pulse-view/v7` with `pulse-environment/v2` supporting nullable chat identities for non-chat targets), together with the strict authoring preservation ledger and usable-adoption boundary.
 
 ### Scope
 - Strict validation of optional closed `pulse` (`pulse-member-environment/v1`) on v5 conversational agents (forbidden on humans and services).
@@ -18,7 +18,7 @@ This specification defines the normative contract for `haligward-pulse me --loca
 - Explicit v3-to-v5 lossless authoring ledger rules and separation of staging, canonical replacement, and usable adoption.
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
-- **External Supervised Session Host & Agent Launcher (Out of Scope)** (e.g., Haligward Sanctuary or agent runtime launcher): owns launching the target seat using canonical profile/runtime/working-root selections and proving actual profile/model readback; a `pulse-view/v7` receipt NEVER launches or restarts a session.
+- **External Supervised Session Host & Agent Launcher (Out of Scope)** (e.g., Curator Host or agent runtime launcher): owns launching the target seat using canonical profile/runtime/working-root selections and proving actual profile/model readback; a `pulse-view/v7` receipt NEVER launches or restarts a session.
 - **External Messaging Transport & Account Provisioning (Out of Scope)**: non-chat targets emit `resolved_name: null` and `a2a.agent: null` even when a prospective `domain-star-v1` tuple is declared; prospective tuples create zero accounts.
 - **External Custodian & Canonical Card Swap (Out of Scope)**: staging, canonical card/pin replacement, rollback byte retention, and usable-adoption readback verification are separate custodian operations; card rollback restores bytes/pins only, NOT running sessions.
 
@@ -72,11 +72,11 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 ### CLI Syntax
 ```text
 # Self mode -> pulse-view/v6 (pulse-environment/v1)
-haligward-pulse me --local-unsigned --view environment \
+curator-pulse me --local-unsigned --view environment \
   --card /absolute/clean/product-card.yaml --revision sha256:<64HEX> --format json
 
 # Target mode -> pulse-view/v7 (pulse-environment/v2)
-haligward-pulse me --local-unsigned --view environment --member <EXACT_MEMBER_ID> \
+curator-pulse me --local-unsigned --view environment --member <EXACT_MEMBER_ID> \
   --card /absolute/clean/product-card.yaml --revision sha256:<64HEX> --format json
 ```
 

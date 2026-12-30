@@ -1,8 +1,8 @@
 # SPEC-003: Product-Card v3.1 Source Reader & Explicit Compatibility
 
-<!-- axiloom-spec-sync: key=SPEC-003 type=spec state=accepted rev_no=5 rev_id=rev_m2usfigmjqdy77aemmppgmzjj4 -->
+<!-- axiloom-spec-sync: key=SPEC-003 type=spec state=accepted rev_no=6 rev_id=rev_spnonctbw2mhhhscclequgblni -->
 
-> **Key:** `SPEC-003` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_m2usfigmjqdy77aemmppgmzjj4`)
+> **Key:** `SPEC-003` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_spnonctbw2mhhhscclequgblni`)
 > **Grounded On:** [SPEC-002](./SPEC-002.md)
 > **Supports:** [CONF-001](./CONF-001.md), [SPEC-004](./SPEC-004.md)
 
@@ -19,7 +19,7 @@ This specification defines the normative `product-card/v3` (FORMAT v3.1) source 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Messaging Transport & Account Registry (Out of Scope)** (e.g., Matrix homeserver or A2A messaging bridge): owns account existence, legacy registration, room resolution, and membership. Validating a v3 card MUST NOT probe accounts or authorize legacy registration.
 - **External Legacy Validators or Subprocesses (Out of Scope)** (e.g., historical Ruby validators): a conforming v3.1 reader MUST be self-contained and MUST NOT spawn child processes or delegate validation to an external interpreter.
-- **External Session Host & Launcher (Out of Scope)** (e.g., Haligward Sanctuary or agent runtime launcher): owns profile installation and runtime execution.
+- **External Session Host & Launcher (Out of Scope)** (e.g., Curator Host or agent runtime launcher): owns profile installation and runtime execution.
 - **External Conversion & Publication (`SPEC-006`)**: reading a v3 card MUST be strictly read-only and MUST NOT rewrite or upgrade the card in place.
 
 ## 2. Terminology & Numbered Rule Inventory
@@ -96,7 +96,7 @@ card-v4-validate --version 3 [--check-layout --root <ABS_ROOT> --card-directory 
 - **YAML Bomb / Billion Laughs Defense:** Because v3.1 admits YAML anchors, aliases, and merge keys, readers MUST enforce strict raw byte (`1 MiB`), nesting depth (`32`), alias-cycle, and total expanded node (`1,000,000`) budgets BEFORE materializing Go structs or running semantic checks.
 - **No Raw Input Reflection:** Legacy logical keys may contain non-portable characters; diagnostics MUST use indexed locations (e.g., `$[3][3][2]`, `$.members[3].id`) and MUST NEVER print raw key names or field values.
 - **Zero Side Effects:** Reading a v3 card MUST NOT open network sockets, spawn subprocesses, write files, or probe local checkouts unless `--check-layout` is explicitly passed with an admitted `--root`.
-- **Optional External Integration Input Boundary:** The optional operator integration test (`HALIGWARD_PULSE_V3_INTEGRATION_INPUT`, fallback `CARD_V3_INTEGRATION_INPUT`) reads a caller-supplied path read-only without persisting its contents in the repository and reports skipped when unset.
+- **Optional External Integration Input Boundary:** The optional operator integration test (`CURATOR_PULSE_V3_INTEGRATION_INPUT`, fallback `CARD_V3_INTEGRATION_INPUT`) reads a caller-supplied path read-only without persisting its contents in the repository and reports skipped when unset.
 
 ## 6. Conformance Matrix, Vector Suites & Mutation/Race Gates
 

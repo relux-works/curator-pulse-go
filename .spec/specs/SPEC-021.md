@@ -1,24 +1,24 @@
 # SPEC-021: Skill Distribution, Reproducible Build Attribution & External Scratch Discipline
 
-<!-- axiloom-spec-sync: key=SPEC-021 type=spec state=accepted rev_no=5 rev_id=rev_slzf5xuefh6r7eux6z7gmrvmce -->
+<!-- axiloom-spec-sync: key=SPEC-021 type=spec state=accepted rev_no=6 rev_id=rev_udknox3ilkh76s3xq3xv6i2fve -->
 
-> **Key:** `SPEC-021` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_slzf5xuefh6r7eux6z7gmrvmce`)
+> **Key:** `SPEC-021` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_udknox3ilkh76s3xq3xv6i2fve`)
 > **Grounded On:** [SPEC-008](./SPEC-008.md)
 > **Supports:** [CONF-005](./CONF-005.md), [REG-001](./REG-001.md)
 
 ## 1. Abstract, Scope & Non-Goals
 
-This specification defines the normative build provenance, toolchain minimum, dependency pinning, third-party license distribution, external scratch/test-custody discipline, and repository-owned agent skill packaging boundary for Haligward Pulse (`haligward-pulse`).
+This specification defines the normative build provenance, toolchain minimum, dependency pinning, third-party license distribution, external scratch/test-custody discipline, and repository-owned agent skill packaging boundary for Curator Pulse (`curator-pulse`).
 
 ### Scope
-- Canonical CLI build commands (`cmd/haligward-pulse`, compatibility `cmd/pulse`, `cmd/card-v4-validate`, `cmd/card-v4-convert`, `cmd/card-v4-check-change`) with `-trimpath`, `-mod=readonly`, and `GOTOOLCHAIN=local`.
+- Canonical CLI build commands (`cmd/curator-pulse`, compatibility `cmd/pulse`, `cmd/card-v4-validate`, `cmd/card-v4-convert`, `cmd/card-v4-check-change`) with `-trimpath`, `-mod=readonly`, and `GOTOOLCHAIN=local`.
 - Minimum Go toolchain floor (`Go >= 1.25.12`; `Go >= 1.26.5` on the 1.26 branch) enforcing the `os.Root` CVE-2026-39822 repair.
 - Exact-commit executable attribution protocol via `git rev-parse HEAD`, `git status --porcelain`, and `go version -m` (accounting for linked-worktree `golang/go#58218`).
 - Isolated external `0700` `TMPDIR` test custody (outside Git, under nonsymlink root/UID-owned non-group/world-writable ancestors) and `go test -race` + `go vet` qualification lanes.
-- Repository-owned agent skill distribution (`agents/skills/haligward-pulse/SKILL.md` and `references/*.md`) vs. project-local symlinks and separate external profile adoption.
+- Repository-owned agent skill distribution (`agents/skills/curator-pulse/SKILL.md` and `references/*.md`) vs. project-local symlinks and separate external profile adoption.
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
-- **External Agent Profile & Skill Installer (Out of Scope)** (e.g., operator profile manager or session host skill loader): repository-local links (`.codex/skills/haligward-pulse`, `.claude/skills/haligward-pulse`) reference repo documentation ONLY and MUST NOT imply global profile installation, runtime adoption, or execution authorization.
+- **External Agent Profile & Skill Installer (Out of Scope)** (e.g., operator profile manager or session host skill loader): repository-local links (`.codex/skills/curator-pulse`, `.claude/skills/curator-pulse`) reference repo documentation ONLY and MUST NOT imply global profile installation, runtime adoption, or execution authorization.
 - **External CI/Build Fleet & Remote Test Offload Hosts (Out of Scope)**: offloading heavy `-race` suites to a secondary build workstation is an operator workflow bound locally; this spec defines only the platform-neutral toolchain, scratch ancestry, and verification invariants.
 - **Reproducible-Build Bit-for-Bit Equivalence (Out of Scope)**: `go version -m` VCS stamping establishes source-revision attribution ONLY, not bit-for-bit reproducible builds across toolchains or OSes.
 
@@ -33,8 +33,8 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 | `HP-BUILD-003` | `decided` | All third-party runtime dependencies MUST be pinned in `go.mod`/`go.sum` (`go.yaml.in/yaml/v3 v3.0.5`, `github.com/decred/dcrd/dcrec/secp256k1/v4 v4.4.1`, `github.com/oasisprotocol/curve25519-voi v0.0.0-20251114093237-2ab5a27a1729`, indirect `golang.org/x/sys v0.47.0`), and binary distributions MUST include `THIRD_PARTY_LICENSES.md`. |
 | `HP-BUILD-004` | `decided` | Qualification MUST run all three lanes (`go test -p 2 -count=1 ./...`, `go test -race -p 2 -count=1 ./...`, and `go vet -p 2 ./...`) using an exclusive `0700` `TMPDIR` external to the Git checkout whose EVERY ancestor directory (up to `/`) is a nonsymlink directory owned by `root` or the invoking UID with `mode & 0o022 == 0`. Readers MUST NOT be weakened to accept shared world-writable `/tmp`. |
 | `HP-BUILD-005` | `decided` | Build outputs, coverage profiles, Go caches (`GOCACHE`, `GOMODCACHE`), and scratch logs MUST remain strictly outside the Git working tree (never committed, and transient build artifacts kept in external scratch directories). |
-| `HP-BUILD-006` | `decided` | The canonical CLI binary MUST be built from `./cmd/haligward-pulse`, while `./cmd/pulse` MUST remain a compatibility entrypoint with identical CLI semantics. The optional v3 integration test lane (`TestV3SuppliedCard`) MUST read `HALIGWARD_PULSE_V3_INTEGRATION_INPUT` (falling back to `CARD_V3_INTEGRATION_INPUT` and optional deprecated aliases) without persisting source data, and MUST report `SKIP` (never `PASS`) when unset. |
-| `HP-BUILD-007` | `decided` | The repository-owned skill package (`agents/skills/haligward-pulse/SKILL.md` and `references/*.md`) MUST remain documentation-only (zero bundled binaries, zero real cards, zero embedded credentials); installing or linking the skill MUST NOT select a real input or authorize a build, write, or query. |
+| `HP-BUILD-006` | `decided` | The canonical CLI binary MUST be built from `./cmd/curator-pulse`, while `./cmd/pulse` MUST remain a compatibility entrypoint with identical CLI semantics. The optional v3 integration test lane (`TestV3SuppliedCard`) MUST read `CURATOR_PULSE_V3_INTEGRATION_INPUT` (falling back to `CARD_V3_INTEGRATION_INPUT` and optional deprecated aliases) without persisting source data, and MUST report `SKIP` (never `PASS`) when unset. |
+| `HP-BUILD-007` | `decided` | The repository-owned skill package (`agents/skills/curator-pulse/SKILL.md` and `references/*.md`) MUST remain documentation-only (zero bundled binaries, zero real cards, zero embedded credentials); installing or linking the skill MUST NOT select a real input or authorize a build, write, or query. |
 | `HP-BUILD-008` | `open` | Full dual-platform qualification requires running ordinary, `-race`, and `go vet` lanes on both macOS arm64 and Linux; live consumer skill adoption remains separate from repository availability. |
 
 ## 3. State Machine, Three-Valued Verdict Semantics & Data Model
@@ -56,18 +56,18 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 ### Canonical Build & Verification Command Table
 | Artifact / Lane | Exact Command | Output / Gate |
 | --- | --- | --- |
-| `haligward-pulse` | `GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o "$SCRATCH/bin/haligward-pulse" ./cmd/haligward-pulse` | External scratch binary (`cmd/pulse` compat identical) |
+| `curator-pulse` | `GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o "$SCRATCH/bin/curator-pulse" ./cmd/curator-pulse` | External scratch binary (`cmd/pulse` compat identical) |
 | `card-v4-validate` | `GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o "$SCRATCH/bin/card-v4-validate" ./cmd/card-v4-validate` | External scratch binary |
 | `card-v4-convert` | `GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o "$SCRATCH/bin/card-v4-convert" ./cmd/card-v4-convert` | External scratch binary |
 | `card-v4-check-change` | `GOTOOLCHAIN=local go build -trimpath -mod=readonly -p 2 -o "$SCRATCH/bin/card-v4-check-change" ./cmd/card-v4-check-change` | External scratch binary |
-| Provenance Check | `git rev-parse HEAD && git status --porcelain && go version -m "$SCRATCH/bin/haligward-pulse"` | Requires `-trimpath=true`, `vcs.revision==HEAD`, `vcs.modified=false` |
+| Provenance Check | `git rev-parse HEAD && git status --porcelain && go version -m "$SCRATCH/bin/curator-pulse"` | Requires `-trimpath=true`, `vcs.revision==HEAD`, `vcs.modified=false` |
 | Ordinary Test Lane | `TMPDIR="$PRIVATE_0700_TMP" go test -p 2 -count=1 ./...` | All packages green (`0` fails; unselected external lane `SKIP`) |
 | Race Test Lane | `TMPDIR="$PRIVATE_0700_TMP" go test -race -p 2 -count=1 ./...` | `0` data races across all packages |
 | Static Vet Lane | `TMPDIR="$PRIVATE_0700_TMP" go vet -p 2 ./...` | `0` diagnostics |
 | Coverage Lane | `TMPDIR="$PRIVATE_0700_TMP" go test -coverprofile="$SCRATCH/coverage.out" ./...` | External coverage profile only |
 | Git Hygiene | `git diff --check && git verify-commit HEAD` | Clean whitespace + verified SSH commit signature |
 
-### Repository Skill Package Inventory (`agents/skills/haligward-pulse/`)
+### Repository Skill Package Inventory (`agents/skills/curator-pulse/`)
 - `SKILL.md`: Top-level read-only usage guide, explicit input boundaries, trust limits, and nearby refusals.
 - `references/build-and-tools.md`, `query-contract.md`, `validator.md`, `converter.md`, `change-check.md`, `governance.md`, `environment-v5.md`, `naming.md`.
 
@@ -84,4 +84,4 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 | --- | --- | --- | --- |
 | Toolchain floor & pinned dependencies (`HP-BUILD-001`, `HP-BUILD-003`) | `CONF-005` | `go.mod`, `go.sum`, `THIRD_PARTY_LICENSES.md`, `internal/cardv4/effects_test.go` | Unadmitted dependencies fail static scan; Go `< 1.25.12` refused by `GOTOOLCHAIN=local` |
 | Build provenance & external scratch (`HP-BUILD-002`, `HP-BUILD-004`, `HP-BUILD-005`) | `CONF-005` | `TMPDIR="$PRIVATE_0700_TMP" go test -race -count=1 ./...` + `go version -m` | `-race` and `go vet` green under private `0700` ancestry; zero untracked build files in Git |
-| CLI compat & skill integrity (`HP-BUILD-006`, `HP-BUILD-007`) | `CONF-003`, `CONF-005` | `cmd/haligward-pulse/main_test.go`, `internal/cardtest/capture_test.go` | `cmd/haligward-pulse` & `cmd/pulse` identical; skill docs contain zero real cards/credentials |
+| CLI compat & skill integrity (`HP-BUILD-006`, `HP-BUILD-007`) | `CONF-003`, `CONF-005` | `cmd/curator-pulse/main_test.go`, `internal/cardtest/capture_test.go` | `cmd/curator-pulse` & `cmd/pulse` identical; skill docs contain zero real cards/credentials |

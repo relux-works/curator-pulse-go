@@ -1,8 +1,8 @@
 # SPEC-005: Read-Only Card Validator, Rooted Layout & Deterministic Diagnostics
 
-<!-- axiloom-spec-sync: key=SPEC-005 type=spec state=accepted rev_no=5 rev_id=rev_6uewqwihdwurfkzkblelgxy4ee -->
+<!-- axiloom-spec-sync: key=SPEC-005 type=spec state=accepted rev_no=6 rev_id=rev_jyyhl2hrljfh2rjspglaw3r6ma -->
 
-> **Key:** `SPEC-005` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_6uewqwihdwurfkzkblelgxy4ee`)
+> **Key:** `SPEC-005` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_jyyhl2hrljfh2rjspglaw3r6ma`)
 > **Grounded On:** [CONF-001](./CONF-001.md), [SPEC-004](./SPEC-004.md)
 > **Supports:** [SPEC-006](./SPEC-006.md), [SPEC-008](./SPEC-008.md)
 
@@ -18,7 +18,7 @@ This specification defines the normative behavior of the read-only product-card 
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
 - **External Version-Control & Source Custody (Out of Scope)** (e.g., Git hosting or artifact store): supplies admitted manifest/source bytes and reservation files; the validator MUST NOT fetch missing sources or allocate reservations.
-- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Haligward Sanctuary or agent runtime launcher): enforces live `service_session_forbidden` and session custody; static validation grants no launch permission.
+- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Curator Host or agent runtime launcher): enforces live `service_session_forbidden` and session custody; static validation grants no launch permission.
 - **External Messaging Transport & Account Registry (Out of Scope)** (e.g., Matrix homeserver or A2A bridge): room existence, alias resolution, and membership are never probed during validation.
 - **Explicit Card Conversion & Writing (`SPEC-006`)**: `card-v4-validate` is strictly read-only and MUST NEVER create or modify product artifacts.
 

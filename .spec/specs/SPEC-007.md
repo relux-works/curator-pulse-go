@@ -1,8 +1,8 @@
 # SPEC-007: Read-Only Pilot Change Checker & Exact Byte-for-Byte Rollback Verification
 
-<!-- axiloom-spec-sync: key=SPEC-007 type=spec state=accepted rev_no=5 rev_id=rev_wtmoqlzxmtv2lzmqqnxs44gjzm -->
+<!-- axiloom-spec-sync: key=SPEC-007 type=spec state=accepted rev_no=6 rev_id=rev_todmyb34zynv7osr4hnpn44dtq -->
 
-> **Key:** `SPEC-007` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_wtmoqlzxmtv2lzmqqnxs44gjzm`)
+> **Key:** `SPEC-007` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_todmyb34zynv7osr4hnpn44dtq`)
 > **Grounded On:** [SPEC-006](./SPEC-006.md)
 > **Supports:** [CONF-002](./CONF-002.md), [SPEC-020](./SPEC-020.md)
 
@@ -20,7 +20,7 @@ This specification defines the normative contract for `card-v4-check-change` (CL
 - **External Per-Member Cutover & Rollback Execution (Out of Scope)** (`SPEC-020`): a passing `change-valid` receipt proves ONLY desired-card validity and byte-exact rollback equivalence; it MUST NOT perform card publication, registration, consumer stop/start, session restart, or live rollback.
 - **External Version-Control & Custodian Handoff (Out of Scope)** (e.g., Git host or card custodian): supplies authorized snapshots and expected SHA-256 digests; a matching caller-supplied hash proves byte integrity only, NOT Git commit provenance or canonical approval.
 - **External Messaging Transport & Account Registry (Out of Scope)** (e.g., Matrix homeserver or A2A bridge): no account check, room JOIN, or subscription sync occurs.
-- **External Supervised Session Host (Out of Scope)** (e.g., Haligward Sanctuary): runtime enforcement of `service_session_forbidden` and single-active-consumer custody remain outside this verifier.
+- **External Supervised Session Host (Out of Scope)** (e.g., Curator Host): runtime enforcement of `service_session_forbidden` and single-active-consumer custody remain outside this verifier.
 
 ## 2. Terminology & Numbered Rule Inventory
 

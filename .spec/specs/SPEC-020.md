@@ -1,8 +1,8 @@
 # SPEC-020: Deferred Messaging/Launcher Integration & Per-Member Migration Gates
 
-<!-- axiloom-spec-sync: key=SPEC-020 type=spec state=accepted rev_no=5 rev_id=rev_i24t67ithfxerxb5uu3ok6qlvu -->
+<!-- axiloom-spec-sync: key=SPEC-020 type=spec state=accepted rev_no=6 rev_id=rev_7kudzkrfadti25nro7pbrqtfom -->
 
-> **Key:** `SPEC-020` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r5` (`rev_i24t67ithfxerxb5uu3ok6qlvu`)
+> **Key:** `SPEC-020` · **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Revision:** `r6` (`rev_7kudzkrfadti25nro7pbrqtfom`)
 > **Grounded On:** [SPEC-002](./SPEC-002.md), [SPEC-007](./SPEC-007.md), [SPEC-017](./SPEC-017.md)
 > **Supports:** [REG-001](./REG-001.md)
 
@@ -11,14 +11,14 @@
 This specification defines the abstract external integration contract and per-member seven-stage migration state machine governing live transitions of conversational agents and sessionless services from legacy messaging bindings onto a new messaging domain/connection, while preserving logical member seats, prior work history, single-active-consumer custody, and reversible rollback.
 
 ### Scope
-- Abstract integration interfaces between Haligward Pulse descriptors and two external subsystems (both explicitly **Out of Scope**): the External Messaging Transport / Onboarding Adapter and the External Supervised Session Host / Runtime Launcher.
+- Abstract integration interfaces between Curator Pulse descriptors and two external subsystems (both explicitly **Out of Scope**): the External Messaging Transport / Onboarding Adapter and the External Supervised Session Host / Runtime Launcher.
 - Complete 7-stage per-member migration FSM (`Prepared -> Registered -> Provisioned -> Qualified -> Cut over -> Proven -> Retired from active use`) for both conversational members and sessionless services.
 - Inventory accounting discipline (`migrated`, `planned/parked`, `foreign-adoption-pending`, `blocked`), shared-room federation transition rules, and failure/rollback custody invariants.
 
 ### Non-Goals & Out-of-Scope Subsystem Boundaries
-- **Implementation & Live Qualification Status (`open`):** External messaging adapter integration and live per-member migration are **not enacted or qualified** by Haligward Pulse (`maturity: prose`). No live registration, room change, credential access, or session start is performed by Pulse.
+- **Implementation & Live Qualification Status (`open`):** External messaging adapter integration and live per-member migration are **not enacted or qualified** by Curator Pulse (`maturity: prose`). No live registration, room change, credential access, or session start is performed by Pulse.
 - **External Messaging Transport & Onboarding Adapter (Out of Scope)** (e.g., Matrix homeserver and A2A messaging CLI/bridge): owns named connection isolation, secure bootstrap registration, room provisioning/JOINs, selector installation, inbox durability, and agent-card publication.
-- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Haligward Sanctuary or agent runtime launcher): owns profile installation/locks, single-active-consumer custody, idle wake, resumed inbox dispatch, and runtime enforcement of `service_session_forbidden`.
+- **External Supervised Session Host & Runtime Launcher (Out of Scope)** (e.g., Curator Host or agent runtime launcher): owns profile installation/locks, single-active-consumer custody, idle wake, resumed inbox dispatch, and runtime enforcement of `service_session_forbidden`.
 - **External Secret Store & Bootstrap Credential Provisioner (Out of Scope)** (e.g., OS Keychain or hardware KMS): holds registration tokens and messaging bearer tokens; agents MUST NEVER read raw bootstrap token values or substitute human credentials.
 
 ## 2. Terminology & Numbered Rule Inventory
