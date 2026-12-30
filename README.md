@@ -1,5 +1,9 @@
 # Curator Pulse (`curator-pulse-go` / `curator-pulse`)
 
+> **DEPRECATED — superseded by [`relux-works/curator-pulse-rs`](https://github.com/relux-works/curator-pulse-rs).**
+>
+> This Go repository (`curator-pulse-go`) is frozen for historical reference and legacy compatibility only. Active development, the formally verified Rust + Lean 4 directory core, `directory-view/v1`, and the `curator-pulse` CLI have moved to [`relux-works/curator-pulse-rs`](https://github.com/relux-works/curator-pulse-rs).
+
 Third-party module notices are collected in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
 and accompany binary distributions.
 
